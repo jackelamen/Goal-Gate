@@ -94,15 +94,46 @@ fun WorkdaySection() {
     )
 }
 
+/**
+ * "Days off": the days GoalGate does nothing at all (no pauses, no time
+ * checks). Weekends, and public holidays of the country chosen under Downtime.
+ */
+@Composable
+fun DaysOffSection(country: String) {
+    val settings = (LocalContext.current.applicationContext as GoalGateApp).settings
+    var weekends by remember { mutableStateOf(settings.daysOffWeekends) }
+    var holidays by remember { mutableStateOf(settings.daysOffHolidays) }
+
+    SectionLabel(stringResource(R.string.settings_days_off))
+    Text(
+        stringResource(R.string.settings_days_off_hint),
+        style = MaterialTheme.typography.labelSmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
+    )
+    SwitchRow(stringResource(R.string.days_off_weekends), weekends) { weekends = it; settings.daysOffWeekends = it }
+    SwitchRow(
+        stringResource(R.string.days_off_holidays),
+        checked = holidays && country.isNotEmpty(),
+        enabled = country.isNotEmpty(),
+    ) { holidays = it; settings.daysOffHolidays = it }
+    if (country.isEmpty()) {
+        Text(
+            stringResource(R.string.days_off_holidays_need_country),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
 /** "Downtime": daily hours, weekends and public holidays when "It's my downtime" is offered first. */
 @Composable
-fun DowntimeSection() {
+fun DowntimeSection(country: String, onCountry: (String) -> Unit) {
     val context = LocalContext.current
     val settings = (context.applicationContext as GoalGateApp).settings
     var windows by remember { mutableStateOf(settings.downtimeWindows) }
     var weekends by remember { mutableStateOf(settings.downtimeWeekends) }
     var holidays by remember { mutableStateOf(settings.downtimeHolidays) }
-    var country by remember { mutableStateOf(settings.holidayCountry) }
     var choosingCountry by remember { mutableStateOf(false) }
     val save = { list: List<TimeWindow> -> windows = list; settings.downtimeWindows = list }
 
@@ -179,7 +210,7 @@ fun DowntimeSection() {
                                 .fillMaxWidth()
                                 .heightIn(min = 48.dp)
                                 .selectable(selected = code == country, role = Role.RadioButton) {
-                                    country = code
+                                    onCountry(code)
                                     settings.holidayCountry = code
                                     choosingCountry = false
                                 },

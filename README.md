@@ -46,6 +46,11 @@ action (Close, Continue, or none).
 
 ## Downtime, workday goals and steps
 
+- **Days off** (Settings > Days off): switch GoalGate off on weekends and/or
+  public holidays. On those days there are no pauses, no time checks and no
+  end-of-break checks, and the Goals tab says "GoalGate is off today" so a
+  silent GoalGate does not look broken. This is different from downtime,
+  which still pauses. Public holidays use the country chosen under Downtime.
 - **"It's my downtime"** is offered on the pause only inside the user's
   scheduled downtime (Settings > Downtime: daily hours, up to 3, can run past
   midnight; weekends; public holidays). With nothing scheduled it is never

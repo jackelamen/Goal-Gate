@@ -207,6 +207,14 @@
     <string name="settings_explanations">돌⁠아⁠보⁠기 문⁠장</string>
     <string name="explanations_english">영⁠어</string>
     <string name="explanations_with_korean">영⁠어 + 한⁠국⁠어</string>
+    <string name="settings_days_off">GoalGate 끄⁠는 날</string>
+    <string name="settings_days_off_hint">이 날⁠에⁠는 GoalGate⁠가 아⁠무⁠것⁠도 하⁠지 않⁠아⁠요. 잠⁠깐 멈⁠춤 화⁠면⁠도, 사⁠용 시⁠간 알⁠림⁠도 없⁠어⁠요.</string>
+    <string name="days_off_weekends">주⁠말⁠에⁠는 끄⁠기</string>
+    <string name="days_off_holidays">공⁠휴⁠일⁠에⁠는 끄⁠기</string>
+    <string name="days_off_holidays_need_country">이 기⁠능⁠을 쓰⁠려⁠면 쉬⁠는 시⁠간 &gt; 공⁠휴⁠일 기⁠준 국⁠가⁠에⁠서 국⁠가⁠를 고⁠르⁠세⁠요.</string>
+    <string name="day_off_title">오⁠늘⁠은 GoalGate⁠가 꺼⁠져 있⁠어⁠요</string>
+    <string name="day_off_weekend">주⁠말⁠은 쉬⁠는 날⁠로 정⁠해 두⁠어⁠서 잠⁠깐 멈⁠춤 화⁠면⁠이 나⁠오⁠지 않⁠아⁠요. 설⁠정 &gt; GoalGate 끄⁠는 날⁠에⁠서 바⁠꿀 수 있⁠어⁠요.</string>
+    <string name="day_off_holiday">공⁠휴⁠일⁠은 쉬⁠는 날⁠로 정⁠해 두⁠어⁠서 잠⁠깐 멈⁠춤 화⁠면⁠이 나⁠오⁠지 않⁠아⁠요. 설⁠정 &gt; GoalGate 끄⁠는 날⁠에⁠서 바⁠꿀 수 있⁠어⁠요.</string>
     <string name="settings_workday">근⁠무 시⁠간</string>
     <string name="settings_workday_hint">\'⁠근⁠무 시⁠간\' 목⁠표⁠는 이 요⁠일, 이 시⁠간⁠에⁠만 보⁠여⁠요. 아⁠래⁠에⁠서 국⁠가⁠를 고⁠르⁠면 공⁠휴⁠일⁠은 쉬⁠는 날⁠로 쳐⁠요.</string>
     <string name="settings_downtime">쉬⁠는 시⁠간</string>
@@ -284,6 +292,8 @@
     <string name="manual_pause">먼⁠저 지⁠금 향⁠하⁠는 목⁠표⁠나 \'⁠지⁠금⁠은 없⁠음\'⁠을 누⁠르⁠세⁠요. 그⁠러⁠면 고⁠른 목⁠표⁠와 앱 이⁠름⁠이 나⁠오⁠고, 질⁠문 하⁠나⁠가 나⁠와⁠요. 이 앱⁠을 열⁠면 이 목⁠표⁠에 도⁠움⁠이 되⁠나⁠요? \'⁠지⁠금⁠은 없⁠음\'⁠을 누⁠르⁠면 질⁠문⁠이 \'⁠무⁠엇 때⁠문⁠에 여⁠나⁠요?\'⁠로 바⁠뀌⁠고, 할 일⁠이 있⁠는⁠지, 잘 모⁠르⁠겠⁠는⁠지, 습⁠관·심⁠심⁠함·회⁠피⁠인⁠지 고⁠르⁠게 돼⁠요.</string>
     <string name="manual_answers_t">네, 글⁠쎄⁠요, 아⁠니⁠요</string>
     <string name="manual_answers">틀⁠린 답⁠은 없⁠고, \'⁠아⁠니⁠요\'⁠를 골⁠라⁠도 앱⁠을 막⁠지 않⁠아⁠요. 답⁠하⁠면 그 답⁠에 맞⁠는 짧⁠은 문⁠장⁠이 나⁠와⁠요. 설⁠정 &gt; 말⁠투⁠에⁠서 \'⁠부⁠드⁠럽⁠게\' 또⁠는 \'⁠직⁠설⁠적⁠으⁠로\'⁠를 고⁠를 수 있⁠어⁠요.</string>
+    <string name="manual_daysoff_t">GoalGate 끄⁠는 날</string>
+    <string name="manual_daysoff">설⁠정 &gt; GoalGate 끄⁠는 날⁠에⁠서 주⁠말⁠과 공⁠휴⁠일⁠에 GoalGate⁠를 끌 수 있⁠어⁠요. 그 날⁠에⁠는 잠⁠깐 멈⁠춤 화⁠면⁠도 사⁠용 시⁠간 알⁠림⁠도 나⁠오⁠지 않⁠고, 목⁠표 탭⁠에 오⁠늘⁠은 GoalGate⁠가 꺼⁠져 있⁠다⁠고 알⁠려 줘⁠요. 쉬⁠는 시⁠간⁠과⁠는 달⁠라⁠요. 쉬⁠는 시⁠간⁠에⁠는 여⁠전⁠히 잠⁠깐 멈⁠추⁠지⁠만 쉬⁠는 선⁠택⁠지⁠를 먼⁠저 보⁠여 줘⁠요. 공⁠휴⁠일⁠을 쓰⁠려⁠면 설⁠정 &gt; 쉬⁠는 시⁠간⁠에⁠서 국⁠가⁠를 골⁠라⁠야 해⁠요.</string>
     <string name="manual_downtime_t">쉬⁠는 시⁠간</string>
     <string name="manual_downtime">\'⁠지⁠금⁠은 쉬⁠는 시⁠간⁠이⁠에⁠요\'⁠는 설⁠정 &gt; 쉬⁠는 시⁠간⁠에⁠서 정⁠한 시⁠간⁠대(그⁠리⁠고 켜 둔 경⁠우 주⁠말⁠과 공⁠휴⁠일)⁠에⁠만 잠⁠깐 멈⁠춤 화⁠면⁠에 나⁠와⁠요. 누⁠른 다⁠음 15⁠분, 30⁠분, 60⁠분 중 하⁠나⁠를 고⁠르⁠세⁠요. \'⁠열⁠기\'⁠를 누⁠르⁠면 기⁠다⁠림 없⁠이 앱⁠이 열⁠리⁠고, 그 시⁠간 동⁠안 선⁠택⁠한 모⁠든 앱⁠에⁠서 GoalGate⁠가 조⁠용⁠히 있⁠어⁠요. 시⁠간⁠이 끝⁠났⁠을 때 아⁠직 앱⁠을 쓰⁠고 있⁠으⁠면 계⁠속⁠할⁠지 한 번 물⁠어⁠요. 그 시⁠간⁠대⁠가 아⁠니⁠면 이 선⁠택⁠지⁠는 보⁠이⁠지 않⁠아⁠요.</string>
     <string name="manual_breaks_t">짧⁠은 휴⁠식</string>

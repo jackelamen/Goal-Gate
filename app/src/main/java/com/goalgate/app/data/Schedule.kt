@@ -158,6 +158,32 @@ object HolidayBank {
         if (country.isEmpty()) emptySet() else load(context).countries[country].orEmpty()
 }
 
+// ---------------------------------------------------------------------------
+// Days off: GoalGate does nothing at all
+// ---------------------------------------------------------------------------
+
+/** Why GoalGate is off today. */
+enum class DayOffReason { WEEKEND, HOLIDAY }
+
+/**
+ * Is [date] a day when GoalGate is switched off, and why? On a day off there
+ * are no pauses and no time checks. [holidays] is only looked at when
+ * [holidaysOff] is on (and a country is set, which is what fills it).
+ * A weekend takes precedence when a holiday falls on one.
+ */
+fun dayOffReason(date: LocalDate, weekendsOff: Boolean, holidaysOff: Boolean, holidays: Set<LocalDate>): DayOffReason? = when {
+    weekendsOff && date.dayOfWeek in setOf(DayOfWeek.SATURDAY, DayOfWeek.SUNDAY) -> DayOffReason.WEEKEND
+    holidaysOff && date in holidays -> DayOffReason.HOLIDAY
+    else -> null
+}
+
+/** Why GoalGate is off at [at] according to the user's settings, or null if it is on. */
+fun dayOffNow(context: Context, settings: Settings, at: LocalDateTime = LocalDateTime.now()): DayOffReason? {
+    if (!settings.daysOffWeekends && !settings.daysOffHolidays) return null
+    val holidays = if (settings.daysOffHolidays) HolidayBank.dates(context, settings.holidayCountry) else emptySet()
+    return dayOffReason(at.toLocalDate(), settings.daysOffWeekends, settings.daysOffHolidays, holidays)
+}
+
 /** Today's schedule, worked out once from the user's settings. */
 data class ScheduleNow(val workTime: Boolean, val downtime: Boolean) {
     companion object {

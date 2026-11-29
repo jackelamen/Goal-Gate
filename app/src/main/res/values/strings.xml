@@ -236,6 +236,14 @@
     <string name="explanations_english">English</string>
     <!-- Keep "한국어" in Korean in every translation. -->
     <string name="explanations_with_korean">English + 한국어</string>
+    <string name="settings_days_off">Days off</string>
+    <string name="settings_days_off_hint">On these days GoalGate does nothing at all: no pauses, no time checks.</string>
+    <string name="days_off_weekends">Off on weekends</string>
+    <string name="days_off_holidays">Off on public holidays</string>
+    <string name="days_off_holidays_need_country">Choose a country under Downtime &gt; Public holiday calendar to use this.</string>
+    <string name="day_off_title">GoalGate is off today</string>
+    <string name="day_off_weekend">Weekends are your days off, so there are no pauses. Change this in Settings &gt; Days off.</string>
+    <string name="day_off_holiday">Public holidays are your days off, so there are no pauses. Change this in Settings &gt; Days off.</string>
     <string name="settings_workday">Workday</string>
     <string name="settings_workday_hint">Goals marked Workday only appear on these days, at these hours. Public holidays count as days off when a country is set below.</string>
     <string name="settings_downtime">Downtime</string>
@@ -313,6 +321,8 @@
     <string name="manual_pause">First, tap the goal you\'re working on, or None right now. Then you see that goal on its own, the app\'s name, and one question that asks whether opening the app helps this goal. If you tap None right now, the question changes to what you are opening the app for, with answers to match: something specific, not sure, or habit, boredom or avoiding something.</string>
     <string name="manual_answers_t">Yes, Maybe or No</string>
     <string name="manual_answers">There is no wrong answer, and No never blocks the app. After you answer, a short line appears that fits your answer. In Settings &gt; Tone you can choose how it speaks: Gentle or Direct. Settings &gt; Reflection lines can add a Korean version.</string>
+    <string name="manual_daysoff_t">Days off</string>
+    <string name="manual_daysoff">In Settings &gt; Days off, switch GoalGate off on weekends and public holidays. On those days there are no pauses and no time checks, and the Goals tab says that GoalGate is off today. This is different from downtime, which still pauses you but offers rest first. Public holidays need a country, chosen under Settings &gt; Downtime.</string>
     <string name="manual_downtime_t">Downtime</string>
     <string name="manual_downtime">It\'s my downtime appears on the pause only during the downtime you set in Settings &gt; Downtime: daily hours, and weekends and public holidays if you switch them on. Tap it, then choose 15, 30 or 60 minutes. Continue opens the app with no wait, and GoalGate leaves all your chosen apps alone for that time. If you are still in a chosen app when the time is up, one check asks whether to keep going. Outside those times the option is not shown.</string>
     <string name="manual_breaks_t">Breaks</string>

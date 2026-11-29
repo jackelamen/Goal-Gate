@@ -206,6 +206,14 @@
     <string name="settings_explanations">돌아보기 문장</string>
     <string name="explanations_english">영어</string>
     <string name="explanations_with_korean">영어 + 한국어</string>
+    <string name="settings_days_off">GoalGate 끄는 날</string>
+    <string name="settings_days_off_hint">이 날에는 GoalGate가 아무것도 하지 않아요. 잠깐 멈춤 화면도, 사용 시간 알림도 없어요.</string>
+    <string name="days_off_weekends">주말에는 끄기</string>
+    <string name="days_off_holidays">공휴일에는 끄기</string>
+    <string name="days_off_holidays_need_country">이 기능을 쓰려면 쉬는 시간 &gt; 공휴일 기준 국가에서 국가를 고르세요.</string>
+    <string name="day_off_title">오늘은 GoalGate가 꺼져 있어요</string>
+    <string name="day_off_weekend">주말은 쉬는 날로 정해 두어서 잠깐 멈춤 화면이 나오지 않아요. 설정 &gt; GoalGate 끄는 날에서 바꿀 수 있어요.</string>
+    <string name="day_off_holiday">공휴일은 쉬는 날로 정해 두어서 잠깐 멈춤 화면이 나오지 않아요. 설정 &gt; GoalGate 끄는 날에서 바꿀 수 있어요.</string>
     <string name="settings_workday">근무 시간</string>
     <string name="settings_workday_hint">\'근무 시간\' 목표는 이 요일, 이 시간에만 보여요. 아래에서 국가를 고르면 공휴일은 쉬는 날로 쳐요.</string>
     <string name="settings_downtime">쉬는 시간</string>
@@ -283,6 +291,8 @@
     <string name="manual_pause">먼저 지금 향하는 목표나 \'지금은 없음\'을 누르세요. 그러면 고른 목표와 앱 이름이 나오고, 질문 하나가 나와요. 이 앱을 열면 이 목표에 도움이 되나요? \'지금은 없음\'을 누르면 질문이 \'무엇 때문에 여나요?\'로 바뀌고, 할 일이 있는지, 잘 모르겠는지, 습관·심심함·회피인지 고르게 돼요.</string>
     <string name="manual_answers_t">네, 글쎄요, 아니요</string>
     <string name="manual_answers">틀린 답은 없고, \'아니요\'를 골라도 앱을 막지 않아요. 답하면 그 답에 맞는 짧은 문장이 나와요. 설정 &gt; 말투에서 \'부드럽게\' 또는 \'직설적으로\'를 고를 수 있어요.</string>
+    <string name="manual_daysoff_t">GoalGate 끄는 날</string>
+    <string name="manual_daysoff">설정 &gt; GoalGate 끄는 날에서 주말과 공휴일에 GoalGate를 끌 수 있어요. 그 날에는 잠깐 멈춤 화면도 사용 시간 알림도 나오지 않고, 목표 탭에 오늘은 GoalGate가 꺼져 있다고 알려 줘요. 쉬는 시간과는 달라요. 쉬는 시간에는 여전히 잠깐 멈추지만 쉬는 선택지를 먼저 보여 줘요. 공휴일을 쓰려면 설정 &gt; 쉬는 시간에서 국가를 골라야 해요.</string>
     <string name="manual_downtime_t">쉬는 시간</string>
     <string name="manual_downtime">\'지금은 쉬는 시간이에요\'는 설정 &gt; 쉬는 시간에서 정한 시간대(그리고 켜 둔 경우 주말과 공휴일)에만 잠깐 멈춤 화면에 나와요. 누른 다음 15분, 30분, 60분 중 하나를 고르세요. \'열기\'를 누르면 기다림 없이 앱이 열리고, 그 시간 동안 선택한 모든 앱에서 GoalGate가 조용히 있어요. 시간이 끝났을 때 아직 앱을 쓰고 있으면 계속할지 한 번 물어요. 그 시간대가 아니면 이 선택지는 보이지 않아요.</string>
     <string name="manual_breaks_t">짧은 휴식</string>

@@ -12,6 +12,10 @@ import androidx.core.content.ContextCompat
 import com.goalgate.app.GoalGateApp
 import com.goalgate.app.data.Engine
 import com.goalgate.app.data.TriggerLog
+import com.goalgate.app.data.dayOffNow
+import java.time.Instant
+import java.time.LocalDateTime
+import java.time.ZoneId
 import com.goalgate.app.ui.PauseActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -131,6 +135,13 @@ object GateController {
         val runnable = Runnable { synchronized(this) { pendingConfirm = null; action() } }
         pendingConfirm = runnable
         handler.postDelayed(runnable, SwitchGuard.CONFIRM_MS)
+    }
+
+    /** True on a day the user switched GoalGate off (weekends and/or public holidays, see Settings). */
+    private fun isDayOff(context: Context, now: Long): Boolean {
+        val settings = (context.applicationContext as? GoalGateApp)?.settings ?: return false
+        val at = LocalDateTime.ofInstant(Instant.ofEpochMilli(now), ZoneId.systemDefault())
+        return dayOffNow(context, settings, at) != null
     }
 
     /** True if the screen is on and [packageName] is still the app in front. */
@@ -259,6 +270,9 @@ object GateController {
         // Rule 2: not one of the chosen apps.
         if (packageName !in selectedPackages) return
 
+        // A day off (Settings > Days off): GoalGate does nothing at all.
+        if (isDayOff(context, now)) return
+
         // Downtime the user chose: every chosen app is left alone until it ends.
         if (now < downtimeUntil) return
 
@@ -288,6 +302,7 @@ object GateController {
         val now = clock()
         if (!stillInFront(context, packageName)) return
         if (packageName !in selectedPackages || now < downtimeUntil || now < (cooldownUntil[packageName] ?: 0L)) return
+        if (isDayOff(context, now)) return
         Log.d(TAG, "Trigger for $packageName via $engine (confirmed)")
         timer.reset(packageName)
         saveState()
@@ -355,7 +370,7 @@ object GateController {
         // The user may be closing the app at this very moment: look again shortly
         // and show the end check only if they are really still in it.
         confirmLater {
-            if (!stillInFront(context, packageName)) return@confirmLater
+            if (!stillInFront(context, packageName) || isDayOff(context, clock())) return@confirmLater
             Log.d(TAG, "Downtime of $minutes min over in $packageName")
             openPause(
                 context,
@@ -412,7 +427,7 @@ object GateController {
     private fun onTimeUp() {
         val packageName = runningPackage ?: return
         val context = appContext ?: return
-        if (limitMs() <= 0 || !stillInFront(context, packageName)) return
+        if (limitMs() <= 0 || !stillInFront(context, packageName) || isDayOff(context, clock())) return
         // The user may be closing the app at this very moment: look again shortly.
         confirmLater { fireTimeCheck(context, packageName) }
     }
@@ -420,6 +435,7 @@ object GateController {
     /** The time check, once it is confirmed the user is still in [packageName]. */
     private fun fireTimeCheck(context: Context, packageName: String) {
         if (limitMs() <= 0 || !stillInFront(context, packageName) || runningPackage != packageName) return
+        if (isDayOff(context, clock())) return
 
         val now = clock()
         val minutesUsed = (timer.usedMs(packageName, now) / 60_000L).toInt().coerceAtLeast(1)

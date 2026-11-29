@@ -84,6 +84,7 @@ fun SettingsScreen(
     var tone by remember { mutableStateOf(settings.tone) }
     var themeMode by remember { mutableStateOf(settings.themeMode) }
     var language by remember { mutableStateOf(settings.language) }
+    var holidayCountry by remember { mutableStateOf(settings.holidayCountry) }
     var cooldown by remember { mutableIntStateOf(settings.cooldownMinutes) }
     var timeCheck by remember { mutableIntStateOf(settings.sessionLimitMinutes) }
     var korean by remember { mutableStateOf(settings.koreanExplanations) }
@@ -182,13 +183,17 @@ fun SettingsScreen(
             )
         }
 
+        // --- Days off: GoalGate does nothing at all ---
+        Spacer(Modifier.height(32.dp))
+        DaysOffSection(holidayCountry)
+
         // --- Workday (for goals marked "Workday") ---
         Spacer(Modifier.height(32.dp))
         WorkdaySection()
 
         // --- Downtime: hours, weekends, public holidays ---
         Spacer(Modifier.height(32.dp))
-        DowntimeSection()
+        DowntimeSection(holidayCountry) { holidayCountry = it }
 
         // --- Cooldown ---
         Spacer(Modifier.height(32.dp))

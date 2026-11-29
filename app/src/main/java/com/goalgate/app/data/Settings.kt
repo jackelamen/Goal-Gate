@@ -87,6 +87,18 @@ class Settings(context: Context) {
 
     val workday: Workday get() = Workday(workdayDays, workdayHours)
 
+    // ---- Days off (GoalGate does nothing at all) ----
+
+    /** GoalGate is off on Saturdays and Sundays: no pauses, no time checks. */
+    var daysOffWeekends: Boolean
+        get() = prefs.getBoolean("daysOffWeekends", false)
+        set(value) = prefs.edit().putBoolean("daysOffWeekends", value).apply()
+
+    /** GoalGate is off on public holidays of [holidayCountry]. */
+    var daysOffHolidays: Boolean
+        get() = prefs.getBoolean("daysOffHolidays", false)
+        set(value) = prefs.edit().putBoolean("daysOffHolidays", value).apply()
+
     // ---- Scheduled downtime ----
 
     /** Daily downtime hours (up to [MAX_DOWNTIME_WINDOWS]). None by default. */
