@@ -129,7 +129,7 @@ fun weekByApp(logs: List<TriggerLog>, now: Long): List<AppWeek> =
  * How many times an app was opened in the last hour, including this time.
  *
  * [earlierOpenTimes] are the "opened at" times of the logged opens in the last
- * hour. The same open can appear more than once (older versions logged it again
+ * hour where the user went on into the app (Continue). The same open can appear more than once (older versions logged it again
  * when the pause screen was rebuilt), and the current open may already be in the
  * list (the screen was rebuilt after it was logged), so each distinct time counts
  * once and the current one is always counted exactly once.

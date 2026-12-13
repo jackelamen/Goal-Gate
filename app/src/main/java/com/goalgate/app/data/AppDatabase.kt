@@ -104,10 +104,13 @@ interface TriggerLogDao {
     fun getAll(): List<TriggerLog>
 
     /**
-     * When [packageName] was opened (not time checks) since [since], one entry
-     * per row. See [com.goalgate.app.data.opensThisHour] for how these are counted.
+     * When the user went on into [packageName] (Continue on an "app opened"
+     * pause) since [since], one entry per row. Pauses that were closed, left
+     * or never answered do not count: the longer wait before Continue is for
+     * going in again and again, not for stopping. See
+     * [com.goalgate.app.data.opensThisHour] for how these are counted.
      */
-    @Query("SELECT openedAt FROM trigger_logs WHERE packageName = :packageName AND reason = 'OPEN' AND openedAt >= :since")
+    @Query("SELECT openedAt FROM trigger_logs WHERE packageName = :packageName AND reason = 'OPEN' AND action = 'CONTINUE' AND openedAt >= :since")
     fun openTimesSince(packageName: String, since: Long): List<Long>
 
     /**

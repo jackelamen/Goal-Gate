@@ -46,6 +46,7 @@ class DaysOffTest {
     @Before
     fun setUp() {
         GateController.resetForTest(app, setOf(insta))
+        GateController.isHome = { _, pkg -> pkg == home }
         shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsInteractive(true)
         drain()
     }

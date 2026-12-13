@@ -54,5 +54,12 @@ class SwitchGuard {
 
         /** How long to wait before checking again that the app is really still in front. */
         const val CONFIRM_MS = 800L
+
+        /**
+         * The same second look before the time check and the end-of-downtime
+         * check. They are never urgent, so they wait longer: long enough for
+         * the phone to report that the user has just left the app.
+         */
+        const val CHECK_CONFIRM_MS = 2_000L
     }
 }

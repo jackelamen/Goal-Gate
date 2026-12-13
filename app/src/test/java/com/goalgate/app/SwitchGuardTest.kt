@@ -41,6 +41,7 @@ class SwitchGuardTest {
         // A clock that moves with the simulated time (the real one stands still in tests).
         val base = 1_800_000_000_000L
         GateController.clock = { base + android.os.SystemClock.uptimeMillis() }
+        GateController.isHome = { _, pkg -> pkg == home }
         shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsInteractive(true)
         drainPauses()
     }
@@ -152,7 +153,7 @@ class SwitchGuardTest {
         report(own); advance(1_000)
         GateController.startCooldown(insta, 1)
         report(insta)
-        advance(5 * 60_000L + 1_000)
+        advance(5 * 60_000L + SwitchGuard.CHECK_CONFIRM_MS + 500)
         assertEquals(listOf("TIME_CHECK"), drainPauses())
         (app as GoalGateApp).settings.sessionLimitMinutes = 0
     }

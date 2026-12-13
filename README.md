@@ -37,8 +37,10 @@ APK installs over the old one as an update and keeps the user's data.
    question, so any wording works, in English or Korean.
 3. **The choice.** A short sentence that fits the answer (Settings > Tone:
    Gentle or Direct) and one of 40 original reflection lines. Then **Close**
-   (the solid orange button) or **Continue** (quiet). From the 3rd open of the
-   same app within an hour, Continue waits 5 seconds (10 from the 5th).
+   (the solid orange button) or **Continue** (quiet). The 3rd time you go into
+   the same app within an hour, Continue waits 5 seconds (10 from the 5th).
+   Only earlier Continues count: closing, leaving or a stray pause never
+   makes the next wait longer.
 
 Every pause writes one row to the log: app, time, delay, engine, reason
 (open or time check), the goal picked, the answer, the line shown, and the
@@ -89,6 +91,7 @@ action (Close, Continue, or none).
                     - did the foreground app change?
                     - is it one of the chosen apps?
                     - is its cooldown over?
+                    - is this just a detour back into it?
                                  |
                            PauseActivity
               goals -> question -> Close / Continue
@@ -108,9 +111,29 @@ screen: after Close on the pause, after Home or the back gesture, or just as
 a time check or the end of a downtime or break comes due. `SwitchGuard`
 flags those moments (an app back within 2 s of being left, or within 3 s of
 Close on its pause), and the controller then looks again after 0.8 s and
-shows the pause only if the app is really still in front. Normal opens are
-not delayed. `SwitchGuardTest` replays these sequences through the real
-controller.
+shows the pause only if the app is really still in front. The time check
+and the end-of-downtime check wait 2 s instead, since they are never urgent.
+Normal opens are not delayed. `SwitchGuardTest` replays these sequences
+through the real controller.
+
+**"Really still in front" asks Android.** The engines only say "X came to the
+front", so a stray report from a closing app could be the last word, and the
+second look above would believe it (a pause over the home screen, and the
+next real open missed). Before any delayed pause, `ForegroundProbe` reads
+Android's activity log (usage access, which Engine A needs anyway): if the
+app was paused and something else resumed, there is no pause and the stray
+report is forgotten. Without usage access it falls back to the last report.
+After a restart (an update, or Android stopping GoalGate) the same log tells
+the controller which app is in front, so a menu or dialog inside that app is
+not taken for a fresh open.
+
+**Detours are not opens.** Sharing a post, picking a photo, granting a
+permission, following a link or taking a call briefly puts another app in
+front. Back in the app you were allowed in (after Continue, or in a cooldown
+or downtime) within a minute, straight from that other app, you carry on
+with no new pause and the time check keeps counting. Passing the home
+screen, a longer trip, or a pause you never answered still means a pause.
+`DetectionLogicTest` covers each of these, plus the escalation count.
 
 **Hourly count fix.** WordGate could count one open twice when the pause
 screen was rebuilt (rotation, or Android recreating it): it logged a second

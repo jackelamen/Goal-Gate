@@ -328,9 +328,9 @@
     <string name="manual_breaks_t">Breaks</string>
     <string name="manual_breaks">Outside your downtime, the pause offers Take a break instead. You get 3 breaks a day, each 10, 20 or 30 minutes. It works like downtime: Continue opens the app with no wait, and GoalGate stays quiet in all your chosen apps until the break is over, then asks once whether to keep going. A break counts once you continue with it; choosing one and then tapping Close does not use it. When all 3 are used, the row turns grey and no more breaks are offered until the next day.</string>
     <string name="manual_close_t">Close or Continue</string>
-    <string name="manual_close">Close takes you to the home screen. Continue opens the app. If you open the same app 3 times within an hour, Continue waits 5 seconds (10 seconds from the 5th time). Close always works straight away.</string>
+    <string name="manual_close">Close takes you to the home screen. Continue opens the app. The 3rd time you go into the same app within an hour, Continue waits 5 seconds (10 seconds from the 5th time). Only the times you tapped Continue count, so closing never makes the next wait longer. Close always works straight away.</string>
     <string name="manual_cooldown_t">Cooldown</string>
-    <string name="manual_cooldown">After you continue to an app, GoalGate does not ask again for that app for 1, 5 or 15 minutes. Change it in Settings &gt; Cooldown.</string>
+    <string name="manual_cooldown">After you continue to an app, GoalGate does not ask again for that app for 1, 5 or 15 minutes. Change it in Settings &gt; Cooldown. Stepping out to another app for a moment (the share sheet, a photo picker, a link, a call) and coming straight back within a minute is not a new open either. Going through the home screen is.</string>
     <string name="manual_timecheck_t">Time check</string>
     <string name="manual_timecheck">Optional. If you keep using an app for 5, 15 or 30 minutes after continuing, GoalGate pauses you again. Leaving the app for less than a minute does not reset the clock. Turn it on in Settings &gt; Time check.</string>
     <string name="manual_reflections_t">Reflections</string>
