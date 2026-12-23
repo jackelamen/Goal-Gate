@@ -95,6 +95,8 @@ dependencies {
 
     // Unit tests (run on your computer, no phone needed)
     testImplementation("junit:junit:4.13.2")
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
     testImplementation("org.json:json:20240303")
     // Robolectric runs the database update test (MigrationTest) without a phone.
     testImplementation("org.robolectric:robolectric:4.14.1")

@@ -10,9 +10,8 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarDuration
@@ -25,6 +24,10 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.goalgate.app.ui.theme.isDarkTheme
+import androidx.core.view.WindowCompat
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.runtime.SideEffect
 import com.goalgate.app.data.AppDatabase
 import com.goalgate.app.data.GoalStep
 import com.goalgate.app.data.MAX_STEPS
@@ -511,9 +514,16 @@ fun GoalEditor(
         }
     }
 
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    // decorFitsSystemWindows = false: the editor is told where the status bar, the navigation bar and
+    // the keyboard are, and keeps clear of them itself. Without it, Android 15 draws the bottom of the
+    // dialog ("Delete goal") underneath the navigation bar.
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+    ) {
+        DialogBarIcons()
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
-            Column(Modifier.fillMaxSize().systemBarsPadding().imePadding()) {
+            Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 // Top bar: Cancel on the left, Save on the right.
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -673,16 +683,33 @@ private fun StepEditRow(
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 20.dp)) {
-            if (done) {
-                SectionLabel(stringResource(R.string.step_done), color = LocalAccent.current.accent, modifier = Modifier.padding(start = 8.dp))
+        // On its own line: beside the arrows it did not fit a narrow screen, and "Remove" was cut off.
+        if (done) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 28.dp)) {
+                SectionLabel(stringResource(R.string.step_done), color = LocalAccent.current.accent)
+                Spacer(Modifier.width(4.dp))
                 SmallAction(stringResource(R.string.step_not_done), null, onClick = onNotDone)
             }
+        }
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 20.dp)) {
             Spacer(Modifier.weight(1f))
             SmallAction("↑", stringResource(R.string.goals_move_up), enabled = canMoveUp) { onMove(-1) }
             SmallAction("↓", stringResource(R.string.goals_move_down), enabled = canMoveDown) { onMove(1) }
             SmallAction(stringResource(R.string.step_remove), null, onClick = onDelete)
         }
+    }
+}
+
+/** A dialog is its own window: give its clock and navigation buttons the same colours as the app's. */
+@Composable
+private fun DialogBarIcons() {
+    val view = LocalView.current
+    val dark = isDarkTheme()
+    SideEffect {
+        val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
+        val bars = WindowCompat.getInsetsController(window, view)
+        bars.isAppearanceLightStatusBars = !dark
+        bars.isAppearanceLightNavigationBars = !dark
     }
 }
 
