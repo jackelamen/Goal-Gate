@@ -30,7 +30,16 @@ object Engines {
 
         if (shouldRunPolling) {
             try {
-                ContextCompat.startForegroundService(context, serviceIntent)
+                try {
+                    // Enough while GoalGate is on screen. The service then turns itself into a
+                    // foreground service (see UsagePollingService.onCreate).
+                    context.startService(serviceIntent)
+                } catch (e: IllegalStateException) {
+                    // Started from the background (after a reboot or an update): Android wants this
+                    // call instead. It is not the first choice because Android ends the app if the
+                    // phone is so slow that the notification is not up within a few seconds.
+                    ContextCompat.startForegroundService(context, serviceIntent)
+                }
             } catch (e: Exception) {
                 // Android can refuse to start a service from the background.
                 // It will be started the next time the app is opened.

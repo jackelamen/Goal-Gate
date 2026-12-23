@@ -56,7 +56,6 @@ class DaysOffTest {
         settings.daysOffWeekends = false
         settings.daysOffHolidays = false
         settings.holidayCountry = ""
-        settings.sessionLimitMinutes = 0
     }
 
     private fun report(pkg: String) = GateController.onForegroundApp(app, pkg, GateController.clock(), Engine.USAGE)
@@ -139,16 +138,15 @@ class DaysOffTest {
     }
 
     @Test
-    fun timeCheck_dueOnADayOff_doesNotAppear() {
+    fun timeRunningOut_onADayOff_isSilent() {
         settings.daysOffWeekends = true
-        settings.sessionLimitMinutes = 5
         startAt(LocalDateTime.of(2026, 11, 27, 23, 57)) // Friday night: a normal day
         report(home); advance(5_000)
         report(insta); drain()
         report(own); advance(1_000)
-        GateController.startCooldown(insta, 1)
+        GateController.openFor(insta, 5)
         report(insta)
-        advance(5 * 60_000L + 2_000) // the check is due at 00:02, already Saturday
+        advance(6 * 60_000L) // it runs out at 00:02, already Saturday
         assertEquals(emptyList<String>(), drain())
     }
 
@@ -160,7 +158,7 @@ class DaysOffTest {
         report(insta)
         assertEquals(listOf("OPEN"), drain()) // still Friday
         report(own); advance(1_000)
-        GateController.startCooldown(insta, 1)
+        GateController.openFor(insta, 1)
         report(home); advance(120_000) // now Saturday 00:01:30
         report(insta); advance(2_000)
         assertEquals(emptyList<String>(), drain())

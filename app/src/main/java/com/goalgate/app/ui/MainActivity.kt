@@ -139,6 +139,7 @@ private fun AppRoot(openGoals: Boolean, onGoalsOpened: () -> Unit) {
     // Where to return to after the accessibility disclosure.
     var screenBeforeDisclosure by rememberSaveable { mutableStateOf(Screen.HOME) }
     var tab by rememberSaveable { mutableStateOf(Tab.GOALS) }
+    var settingsPage by rememberSaveable { mutableStateOf(SettingsPage.HUB) }
 
     // The widget's "Check in" opens the Goals tab (once setup is finished).
     LaunchedEffect(openGoals) {
@@ -175,7 +176,11 @@ private fun AppRoot(openGoals: Boolean, onGoalsOpened: () -> Unit) {
 
                 Screen.HOME -> HomeScreen(
                     tab = tab,
-                    onTabChange = { tab = it },
+                    // Tapping Settings while on one of its pages goes back to the list.
+                    onTabChange = { tab = it; settingsPage = SettingsPage.HUB },
+                    settingsPage = settingsPage,
+                    onSettingsPage = { settingsPage = it },
+                    onFix = { settingsPage = SettingsPage.DETECTION; tab = Tab.SETTINGS },
                     onRequestAccessibility = requestAccessibility,
                     onOpenDebug = { screen = Screen.DEBUG },
                     onOpenManual = { screen = Screen.MANUAL },
@@ -183,6 +188,7 @@ private fun AppRoot(openGoals: Boolean, onGoalsOpened: () -> Unit) {
                     onReset = {
                         // Everything is deleted: start again from the first setup screen.
                         tab = Tab.GOALS
+                        settingsPage = SettingsPage.HUB
                         screen = Screen.ONBOARDING
                     },
                 )
@@ -220,6 +226,9 @@ private fun AppRoot(openGoals: Boolean, onGoalsOpened: () -> Unit) {
 private fun HomeScreen(
     tab: Tab,
     onTabChange: (Tab) -> Unit,
+    settingsPage: SettingsPage,
+    onSettingsPage: (SettingsPage) -> Unit,
+    onFix: () -> Unit,
     onRequestAccessibility: () -> Unit,
     onOpenDebug: () -> Unit,
     onOpenManual: () -> Unit,
@@ -239,10 +248,12 @@ private fun HomeScreen(
             modifier = Modifier.weight(1f).statusBarsPadding(),
         ) { current ->
             when (current) {
-                Tab.GOALS -> GoalsScreen()
+                Tab.GOALS -> GoalsScreen(onChooseApps = { onTabChange(Tab.APPS) }, onFix = onFix)
                 Tab.APPS -> AppPickerScreen()
                 Tab.REFLECTIONS -> ReflectionsScreen()
-                Tab.SETTINGS -> SettingsScreen(onRequestAccessibility, onOpenDebug, onOpenManual, onOpenLegal, onReset)
+                Tab.SETTINGS -> SettingsScreen(
+                    settingsPage, onSettingsPage, onRequestAccessibility, onOpenDebug, onOpenManual, onOpenLegal, onReset,
+                )
             }
         }
 

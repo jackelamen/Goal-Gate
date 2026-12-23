@@ -151,6 +151,7 @@ class MigrationTest {
         assertEquals(1L, log.goalId)
         assertEquals("CLOSE", log.action)
         assertNull(log.downtimeMinutes)
+        assertNull(log.passMinutes) // new in version 5
 
         // 4. Steps work, in order, and the next step moves on when one is checked off.
         runBlocking {

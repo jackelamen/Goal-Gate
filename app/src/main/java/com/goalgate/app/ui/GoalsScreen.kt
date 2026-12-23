@@ -82,9 +82,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.goalgate.app.GoalGateApp
 import com.goalgate.app.R
-import com.goalgate.app.data.DayOffReason
 import com.goalgate.app.data.GOAL_MAX_CHARS
-import com.goalgate.app.data.dayOffNow
 import com.goalgate.app.data.Goal
 import com.goalgate.app.data.MAX_ACTIVE_GOALS
 import com.goalgate.app.data.WHY_MAX_CHARS
@@ -112,7 +110,7 @@ import java.util.Date
  * the one place where a step is checked off. The pause only shows it.
  */
 @Composable
-fun GoalsScreen() {
+fun GoalsScreen(onChooseApps: () -> Unit, onFix: () -> Unit) {
     val context = LocalContext.current
     val view = LocalView.current
     val database = (context.applicationContext as GoalGateApp).database
@@ -153,26 +151,7 @@ fun GoalsScreen() {
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            // On a day off, say so: a silent GoalGate should not look broken.
-            val dayOff = remember { dayOffNow(context, (context.applicationContext as GoalGateApp).settings) }
-            if (dayOff != null) {
-                Column(
-                    Modifier
-                        .padding(top = 18.dp)
-                        .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(LocalAccent.current.accent.copy(alpha = 0.14f))
-                        .padding(horizontal = 18.dp, vertical = 14.dp),
-                ) {
-                    Text(stringResource(R.string.day_off_title), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
-                    Text(
-                        stringResource(if (dayOff == DayOffReason.WEEKEND) R.string.day_off_weekend else R.string.day_off_holiday),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
-            }
+            NowSection(onChooseApps, onFix, Modifier.padding(top = 18.dp))
             // The calm celebration: a small dawn-sky card that rises in, with a short burst of confetti for a few seconds.
             AnimatedVisibility(
                 visible = justAchieved != null,

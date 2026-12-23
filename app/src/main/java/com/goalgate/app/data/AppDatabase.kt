@@ -140,7 +140,7 @@ interface TriggerLogDao {
 /** The database itself: a list of tables and a way to reach each DAO. */
 @Database(
     entities = [SelectedApp::class, TriggerLog::class, Goal::class, GoalStep::class],
-    version = 4,
+    version = 5,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -154,7 +154,7 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun create(context: Context): AppDatabase =
             Room.databaseBuilder(context.applicationContext, AppDatabase::class.java, FILE_NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
 
         /**
@@ -207,6 +207,13 @@ abstract class AppDatabase : RoomDatabase() {
                 )
                 db.execSQL("CREATE INDEX IF NOT EXISTS index_goal_steps_goalId ON goal_steps (goalId)")
                 db.execSQL("ALTER TABLE trigger_logs ADD COLUMN downtimeMinutes INTEGER")
+            }
+        }
+
+        /** Version 5: how long the user chose to open the app for. Older rows stay empty (null). */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE trigger_logs ADD COLUMN passMinutes INTEGER")
             }
         }
     }

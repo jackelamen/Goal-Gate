@@ -18,6 +18,7 @@ import androidx.core.app.ServiceCompat
 import com.goalgate.app.R
 import com.goalgate.app.GoalGateApp
 import com.goalgate.app.data.Engine
+import com.goalgate.app.data.wrapWithLanguage
 import com.goalgate.app.ui.MainActivity
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -76,7 +77,16 @@ class UsagePollingService : Service() {
             // Ask for recent events. We look back a little further than needed
             // because Android sometimes records an event slightly late.
             val now = System.currentTimeMillis()
-            val events = usageStats.queryEvents(lastEventTime - LOOK_BACK_MS, now)
+            if (now < lastEventTime) lastEventTime = now // the phone's clock was set back
+            val events: UsageEvents? = try {
+                usageStats.queryEvents(lastEventTime - LOOK_BACK_MS, now)
+            } catch (e: Exception) {
+                null // refused (for example right after a restart, before the first unlock)
+            }
+            if (events == null) {
+                delay(SCREEN_OFF_INTERVAL_MS)
+                continue
+            }
             val event = UsageEvents.Event()
 
             // Find the newest "an activity came to the foreground" event.
@@ -105,9 +115,10 @@ class UsagePollingService : Service() {
     /** Creates the permanent notification that every foreground service must show. */
     private fun showNotification() {
         val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val text = wrapWithLanguage(this)
         val channel = NotificationChannel(
             CHANNEL_ID,
-            getString(R.string.notification_channel_name),
+            text.getString(R.string.notification_channel_name),
             NotificationManager.IMPORTANCE_MIN, // silent, and collapsed at the bottom of the list
         )
         manager.createNotificationChannel(channel)
@@ -118,8 +129,8 @@ class UsagePollingService : Service() {
         )
         val notification: Notification = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(getString(R.string.notification_title))
-            .setContentText(getString(R.string.notification_text))
+            .setContentTitle(text.getString(R.string.notification_title))
+            .setContentText(text.getString(R.string.notification_text))
             .setContentIntent(openApp)
             .setOngoing(true)
             .build()

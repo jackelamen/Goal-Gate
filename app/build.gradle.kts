@@ -64,6 +64,7 @@ android {
         // so tests work the same behind a proxy or without network access.
         unitTests.all {
             it.dependsOn(copyRobolectricAndroid)
+            it.maxParallelForks = 2 // two test classes at a time
             it.systemProperty("robolectric.offline", "true")
             it.systemProperty("robolectric.dependency.dir", robolectricDir.get().asFile.absolutePath)
         }

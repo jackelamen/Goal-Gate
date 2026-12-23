@@ -71,8 +71,6 @@ fun WorkdaySection() {
     var days by remember { mutableStateOf(settings.workdayDays) }
     var hours by remember { mutableStateOf(settings.workdayHours) }
 
-    SectionLabel(stringResource(R.string.settings_workday))
-    Spacer(Modifier.height(12.dp))
     DayToggles(
         selected = days,
         onToggle = { day ->
@@ -86,12 +84,7 @@ fun WorkdaySection() {
     )
     Spacer(Modifier.height(12.dp))
     WindowRow(hours, onChange = { hours = it; settings.workdayHours = it })
-    Text(
-        stringResource(R.string.settings_workday_hint),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 10.dp),
-    )
+    Hint(stringResource(R.string.settings_workday_hint))
 }
 
 /**
@@ -99,51 +92,33 @@ fun WorkdaySection() {
  * checks). Weekends, and public holidays of the country chosen under Downtime.
  */
 @Composable
-fun DaysOffSection(country: String) {
+fun DaysOffSection(country: String, onChooseCountry: () -> Unit) {
     val settings = (LocalContext.current.applicationContext as GoalGateApp).settings
     var weekends by remember { mutableStateOf(settings.daysOffWeekends) }
     var holidays by remember { mutableStateOf(settings.daysOffHolidays) }
 
-    SectionLabel(stringResource(R.string.settings_days_off))
-    Text(
-        stringResource(R.string.settings_days_off_hint),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
-    )
+    Hint(stringResource(R.string.settings_days_off_hint))
+    Spacer(Modifier.height(12.dp))
     SwitchRow(stringResource(R.string.days_off_weekends), weekends) { weekends = it; settings.daysOffWeekends = it }
     SwitchRow(
         stringResource(R.string.days_off_holidays),
         checked = holidays && country.isNotEmpty(),
         enabled = country.isNotEmpty(),
     ) { holidays = it; settings.daysOffHolidays = it }
-    if (country.isEmpty()) {
-        Text(
-            stringResource(R.string.days_off_holidays_need_country),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-    }
+    if (country.isEmpty()) ChooseCountry(onChooseCountry)
 }
 
 /** "Downtime": daily hours, weekends and public holidays when "It's my downtime" is offered first. */
 @Composable
-fun DowntimeSection(country: String, onCountry: (String) -> Unit) {
-    val context = LocalContext.current
-    val settings = (context.applicationContext as GoalGateApp).settings
+fun DowntimeSection(country: String, onChooseCountry: () -> Unit) {
+    val settings = (LocalContext.current.applicationContext as GoalGateApp).settings
     var windows by remember { mutableStateOf(settings.downtimeWindows) }
     var weekends by remember { mutableStateOf(settings.downtimeWeekends) }
     var holidays by remember { mutableStateOf(settings.downtimeHolidays) }
-    var choosingCountry by remember { mutableStateOf(false) }
     val save = { list: List<TimeWindow> -> windows = list; settings.downtimeWindows = list }
 
-    SectionLabel(stringResource(R.string.settings_downtime))
-    Text(
-        stringResource(R.string.settings_downtime_hint),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 6.dp, bottom = 6.dp),
-    )
+    Hint(stringResource(R.string.settings_downtime_hint))
+    Spacer(Modifier.height(12.dp))
     windows.forEachIndexed { index, window ->
         Spacer(Modifier.height(8.dp))
         WindowRow(
@@ -165,79 +140,57 @@ fun DowntimeSection(country: String, onCountry: (String) -> Unit) {
         checked = holidays && country.isNotEmpty(),
         enabled = country.isNotEmpty(),
     ) { holidays = it; settings.downtimeHolidays = it }
+    if (country.isEmpty()) ChooseCountry(onChooseCountry)
+}
 
-    // Whose public holidays: also used to keep "Workday" goals out of public holidays.
-    Spacer(Modifier.height(20.dp))
-    SectionLabel(stringResource(R.string.settings_holidays))
-    Spacer(Modifier.height(10.dp))
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .card()
-            .clip(MaterialTheme.shapes.medium)
-            .clickable { choosingCountry = true }
-            .padding(start = 20.dp, top = 16.dp, bottom = 16.dp, end = 16.dp),
-    ) {
-        Text(
-            countryName(country),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            modifier = Modifier.weight(1f),
-        )
-        Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+/** Public holidays need a country first: say so, with the way there. */
+@Composable
+private fun ChooseCountry(onClick: () -> Unit) {
+    Hint(stringResource(R.string.days_off_holidays_need_country))
+    TextButton(onClick = onClick, contentPadding = PaddingValues(end = 16.dp), modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(stringResource(R.string.settings_choose_country), style = MaterialTheme.typography.labelLarge, color = LocalAccent.current.accent)
+        Chevron(LocalAccent.current.accent, Modifier.padding(start = 10.dp))
     }
-    val table = remember { HolidayBank.load(context) }
-    Text(
-        stringResource(R.string.settings_holidays_hint, table.firstYear, table.lastYear),
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(top = 10.dp),
-    )
+}
 
-    if (choosingCountry) {
-        val options = listOf("") + table.countries.keys.sortedBy { Locale("", it).getDisplayCountry(Locale.getDefault()) }
-        AlertDialog(
-            onDismissRequest = { choosingCountry = false },
-            containerColor = MaterialTheme.colorScheme.surface,
-            title = { Text(stringResource(R.string.settings_holidays)) },
-            text = {
-                Column {
-                    for (code in options) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .selectable(selected = code == country, role = Role.RadioButton) {
-                                    onCountry(code)
-                                    settings.holidayCountry = code
-                                    choosingCountry = false
-                                },
-                        ) {
-                            RadioButton(
-                                selected = code == country,
-                                onClick = null,
-                                colors = RadioButtonDefaults.colors(selectedColor = LocalAccent.current.accent),
-                            )
-                            Spacer(Modifier.padding(start = 12.dp))
-                            Text(countryName(code), style = MaterialTheme.typography.bodyLarge)
-                        }
+/** Whose public holidays to use. Shared by days off, the workday and downtime. */
+@Composable
+fun HolidaysSection() {
+    val context = LocalContext.current
+    val settings = (context.applicationContext as GoalGateApp).settings
+    var country by remember { mutableStateOf(settings.holidayCountry) }
+    val table = remember { HolidayBank.load(context) }
+    Hint(stringResource(R.string.settings_holidays_hint, table.firstYear, table.lastYear))
+
+    val options = listOf("") + table.countries.keys.sortedBy { Locale("", it).getDisplayCountry(Locale.getDefault()) }
+    Column(Modifier.padding(top = 20.dp).fillMaxWidth().card().clip(MaterialTheme.shapes.medium)) {
+        for (code in options) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(selected = code == country, role = Role.RadioButton) {
+                        country = code
+                        settings.holidayCountry = code
                     }
-                }
-            },
-            confirmButton = {
-                TextButton(onClick = { choosingCountry = false }) {
-                    Text(stringResource(R.string.reset_cancel), color = MaterialTheme.colorScheme.onSurface)
-                }
-            },
-        )
+                    .heightIn(min = 54.dp)
+                    .padding(horizontal = 18.dp),
+            ) {
+                RadioButton(
+                    selected = code == country,
+                    onClick = null,
+                    colors = RadioButtonDefaults.colors(selectedColor = LocalAccent.current.accent),
+                )
+                Spacer(Modifier.padding(start = 12.dp))
+                Text(countryName(code), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            }
+        }
     }
 }
 
 /** "South Korea", "대한민국"... in the app's language; "None" for no country. */
 @Composable
-private fun countryName(code: String): String =
+internal fun countryName(code: String): String =
     if (code.isEmpty()) stringResource(R.string.settings_holidays_none)
     else Locale("", code).getDisplayCountry(Locale.getDefault())
 
@@ -259,7 +212,7 @@ private fun DayToggles(selected: Set<DayOfWeek>, onToggle: (DayOfWeek) -> Unit) 
                     .background(fill)
                     .toggleable(value = on, role = Role.Checkbox) { onToggle(day) },
             ) {
-                FitText(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()), MaterialTheme.typography.labelLarge, text, minFontSize = 9.sp)
+                FitText(day.getDisplayName(TextStyle.SHORT, Locale.getDefault()), MaterialTheme.typography.labelLarge, text, Modifier.padding(horizontal = 4.dp), minFontSize = 9.sp)
             }
         }
     }
@@ -362,7 +315,7 @@ private fun TimeDialog(minute: Int, onDone: (Int) -> Unit, onDismiss: () -> Unit
 
 /** A label with a switch on the right. The whole row is tappable. */
 @Composable
-private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
+internal fun SwitchRow(label: String, checked: Boolean, enabled: Boolean = true, onChange: (Boolean) -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -373,7 +326,7 @@ private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean = true, 
         Text(
             label,
             style = MaterialTheme.typography.bodyLarge,
-            color = if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.outline,
+            color = if (enabled) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
             modifier = Modifier.weight(1f),
         )
         Switch(
@@ -383,7 +336,12 @@ private fun SwitchRow(label: String, checked: Boolean, enabled: Boolean = true, 
             colors = SwitchDefaults.colors(
                 checkedTrackColor = LocalAccent.current.accent,
                 checkedThumbColor = Color.White,
-                uncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                uncheckedBorderColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                uncheckedThumbColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                uncheckedTrackColor = Color.Transparent,
+                disabledUncheckedBorderColor = MaterialTheme.colorScheme.outline,
+                disabledUncheckedThumbColor = MaterialTheme.colorScheme.outline,
+                disabledUncheckedTrackColor = Color.Transparent,
             ),
         )
     }

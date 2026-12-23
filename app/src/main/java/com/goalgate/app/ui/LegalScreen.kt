@@ -98,10 +98,7 @@ private fun LegalFrame(title: String, onBack: () -> Unit, content: androidx.comp
         modifier = Modifier.fillMaxSize().systemBarsPadding().readableWidth(),
     ) {
         item {
-            TextButton(onClick = onBack) {
-                Text("‹ " + stringResource(R.string.manual_back), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
-            }
-            Spacer(Modifier.height(12.dp))
+            BackLink(onBack)
             Text(title, style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
             Spacer(Modifier.height(20.dp))
         }
@@ -137,7 +134,7 @@ private fun MenuRow(title: String, onClick: () -> Unit) {
             modifier = Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable(onClick = onClick).padding(vertical = 18.dp),
         ) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
-            Text("›", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Chevron(MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(start = 12.dp))
         }
     }
 }

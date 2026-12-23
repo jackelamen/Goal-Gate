@@ -18,7 +18,7 @@
     <!-- Welcome -->
     <string name="onboarding_title">Your goals first, then the feed.</string>
     <string name="onboarding_body_1">When you open an app you chose, GoalGate shows the goals you wrote and asks whether the app will help with one of them.</string>
-    <string name="onboarding_body_2">Then you decide whether to close it or carry on. Nothing is ever blocked, and no answer is wrong.</string>
+    <string name="onboarding_body_2">Then you choose: close it, or open it for as long as you decide. Nothing is blocked, and no answer is wrong.</string>
     <string name="onboarding_body_3">No account and no internet. Your goals and answers stay on this phone.</string>
     <string name="onboarding_next">Get started</string>
 
@@ -34,7 +34,7 @@
     <string name="ob_usage_title">Let GoalGate see which app is open</string>
     <string name="ob_usage_body">GoalGate reads only the app\'s name, never what is on your screen.</string>
     <string name="ob_notifications_title">Allow notifications</string>
-    <string name="ob_notifications_body">Android shows one silent notification while GoalGate is running.</string>
+    <string name="ob_notifications_body">You will see the time you have left in an app, and one silent notification while GoalGate is running.</string>
     <string name="ob_battery_title">Keep GoalGate running</string>
     <string name="ob_battery_body">Otherwise Android may stop GoalGate to save battery, and the pause stops appearing.</string>
     <string name="ob_goals_title">Write your goals</string>
@@ -59,15 +59,8 @@
     <string name="apps_all">All apps</string>
 
     <!-- The pause. %1$s is the app name, e.g. "Instagram". -->
-    <string name="question_header">A pause before %1$s</string>
-    <!-- Shown when the time check fires. %1$d = minutes, %2$s = app name. -->
-    <string name="question_header_time">%1$d min on %2$s</string>
-    <!-- From the 3rd opening within an hour. %1$s = app, %2$d = times. -->
-    <string name="question_header_repeat">%1$s · opened %2$d times this hour</string>
     <string name="pause_goals_title">What are you working on right now?</string>
     <string name="pause_no_goal">None right now</string>
-    <string name="pause_hint_goals">Tap the goal you\'re working on.</string>
-    <string name="pause_hint_question">Answer, then choose where to go.</string>
     <string name="pause_your_goal">Your goal</string>
     <!-- The one fixed question. The goal is never put inside it, and the app name is only a label. -->
     <string name="pause_question">Does opening %1$s help this goal?</string>
@@ -92,37 +85,49 @@
     <string name="response_maybe_direct">If you\'re not sure, closing costs nothing.</string>
     <string name="response_no_gentle">Thanks for being honest with yourself. You can still go, or stop here.</string>
     <string name="response_no_direct">You said this won\'t help. Closing is one tap.</string>
-    <string name="question_continue">Continue to %1$s</string>
-    <!-- The Continue button while it is waiting. %1$s = app, %2$d = seconds left. -->
-    <string name="question_continue_wait">Continue to %1$s in %2$d</string>
-    <string name="question_close">Close</string>
+    <!-- %1$s = app name. The lengths below it open the app; %1$d = seconds or minutes. -->
+    <string name="question_close">Close %1$s</string>
+    <string name="pause_open_for">Or open it for</string>
+    <string name="pause_open_wait">You can open it in %1$d s</string>
+    <string name="pause_more_time">Or a little longer</string>
+    <string name="minutes_short">%1$d min</string>
+    <plurals name="pause_opened_times">
+        <item quantity="one">%1$d open in the last hour</item>
+        <item quantity="other">%1$d opens in the last hour</item>
+    </plurals>
+    <plurals name="time_up_title">
+        <item quantity="one">Your minute in %2$s is up.</item>
+        <item quantity="other">Your %1$d minutes in %2$s are up.</item>
+    </plurals>
+    <string name="time_up_question">Is this a good place to stop?</string>
 
     <!-- Downtime and next steps on the pause -->
     <string name="pause_downtime">It\'s my downtime</string>
     <string name="pause_downtime_hours">Your downtime hours</string>
-    <!-- Outside downtime hours. %1$d = breaks left today (at most 3 a day). -->
-    <string name="pause_break">Take a break · %1$d left today</string>
-    <string name="pause_break_none">No breaks left today · back tomorrow</string>
+    <!-- Breaks, outside downtime hours (at most 3 a day). -->
+    <string name="pause_break_none">Used up, back tomorrow</string>
     <string name="pause_break_label">Take a break</string>
+    <plurals name="pause_breaks_left">
+        <item quantity="one">%1$d left today</item>
+        <item quantity="other">%1$d left today</item>
+    </plurals>
+    <string name="rest_note">GoalGate stays quiet in all your chosen apps until it is over. Tap a length to start.</string>
+    <plurals name="break_left_after">
+        <item quantity="one">After this one, you have %1$d break left today.</item>
+        <item quantity="other">After this one, you have %1$d breaks left today.</item>
+    </plurals>
     <string name="break_how_long">How long is your break?</string>
-    <string name="break_note">GoalGate will stay quiet in all your chosen apps for %1$d min. Breaks left today after this one: %2$d.</string>
     <!-- The check when a chosen break is up. %1$s = app name. -->
-    <string name="break_end_header">Break · %1$s</string>
     <plurals name="break_end_title">
         <item quantity="one">Your 1-minute break is over.</item>
         <item quantity="other">Your %1$d-minute break is over.</item>
     </plurals>
-    <string name="pause_hint_downtime">Choose how long, then where to go.</string>
     <string name="downtime_how_long">How long is this downtime?</string>
-    <string name="downtime_note">GoalGate will stay quiet in all your chosen apps for %1$d min.</string>
     <!-- The check when a chosen downtime is up. %1$s = app name. -->
-    <string name="downtime_end_header">Downtime · %1$s</string>
     <plurals name="downtime_end_title">
         <item quantity="one">Your minute of downtime is up.</item>
         <item quantity="other">Your %1$d minutes of downtime are up.</item>
     </plurals>
-    <string name="downtime_end_question">Keep going, or stop here?</string>
-    <string name="downtime_end_keep_going">Keep going on %1$s</string>
     <!-- %1$s = the goal's next step, as the user wrote it. -->
     <string name="pause_next_step">Next step: %1$s</string>
 
@@ -130,6 +135,16 @@
     <string name="goals_title">Goals</string>
     <string name="goals_subtitle">These appear first, each time you open a chosen app.</string>
     <string name="goals_empty">No goals yet. Write one, and it will appear before your chosen apps.</string>
+    <plurals name="status_on">
+        <item quantity="one">On, watching %1$d app</item>
+        <item quantity="other">On, watching %1$d apps</item>
+    </plurals>
+    <string name="status_no_apps">No apps chosen yet</string>
+    <string name="status_no_apps_body">Pick the apps that should start with a pause.</string>
+    <string name="status_no_apps_action">Choose apps</string>
+    <string name="status_broken">GoalGate is not running</string>
+    <string name="status_broken_body">A permission is off, so no pause can appear.</string>
+    <string name="status_broken_action">Fix it</string>
     <string name="goals_add">Add a goal</string>
     <plurals name="goals_limit">
         <item quantity="one">You can have up to %1$d goal at a time. Mark one achieved or delete one to add another.</item>
@@ -195,13 +210,16 @@
     <string name="week_mostly_afternoon">Most were in the afternoon.</string>
     <string name="week_mostly_evening">Most were in the evening.</string>
     <string name="week_mostly_night">Most were at night.</string>
-    <string name="reflections_pauses">Pauses</string>
     <string name="reflections_closes">Times you chose Close</string>
-    <string name="reflections_continues">Times you continued</string>
+    <string name="reflections_continues">Times you opened the app</string>
+    <string name="reflections_time_given">Time you gave your apps</string>
+    <string name="reflections_hours_minutes">%1$d h %2$d min</string>
+    <string name="reflections_chart_title">Day by day</string>
+    <string name="reflections_closed">Closed</string>
+    <string name="reflections_opened">Opened</string>
+    <string name="reflections_day_description">%1$s: closed %2$d, opened %3$d</string>
     <string name="reflections_downtime">Downtime you chose</string>
-    <string name="reflections_downtime_minutes">%1$d h %2$d min in all</string>
     <string name="reflections_breaks">Breaks you took</string>
-    <string name="reflections_break_minutes">%1$d min in all</string>
     <string name="reflections_by_goal">Goals you chose</string>
     <string name="reflections_no_goal">None right now</string>
     <string name="reflections_removed_goal">A deleted goal</string>
@@ -218,6 +236,17 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
+    <string name="settings_group_schedule">Schedule</string>
+    <string name="settings_group_app">GoalGate</string>
+    <string name="settings_pause">The pause</string>
+    <string name="settings_appearance">Theme and language</string>
+    <string name="settings_detection">Permissions and detection</string>
+    <string name="settings_ok">All set</string>
+    <string name="settings_needs_fix">Needs attention</string>
+    <string name="settings_not_set">Not set</string>
+    <string name="settings_choose_country">Choose a country</string>
+    <string name="settings_slow">Slow down repeat opens</string>
+    <string name="settings_slow_hint">From the 3rd time you open the same app within an hour, you wait 5 seconds before you can open it (10 seconds from the 5th). Close never waits.</string>
     <string name="settings_theme">Theme</string>
     <!-- Follows the phone's setting. Used for both Theme and Language. -->
     <string name="appearance_system">System</string>
@@ -237,51 +266,40 @@
     <!-- Keep "한국어" in Korean in every translation. -->
     <string name="explanations_with_korean">English + 한국어</string>
     <string name="settings_days_off">Days off</string>
-    <string name="settings_days_off_hint">On these days GoalGate does nothing at all: no pauses, no time checks.</string>
+    <string name="settings_days_off_hint">On these days GoalGate does nothing at all.</string>
     <string name="days_off_weekends">Off on weekends</string>
     <string name="days_off_holidays">Off on public holidays</string>
-    <string name="days_off_holidays_need_country">Choose a country under Downtime &gt; Public holiday calendar to use this.</string>
+    <string name="days_off_holidays_need_country">Public holidays need a country first.</string>
     <string name="day_off_title">GoalGate is off today</string>
     <string name="day_off_weekend">Weekends are your days off, so there are no pauses. Change this in Settings &gt; Days off.</string>
     <string name="day_off_holiday">Public holidays are your days off, so there are no pauses. Change this in Settings &gt; Days off.</string>
     <string name="settings_workday">Workday</string>
-    <string name="settings_workday_hint">Goals marked Workday only appear on these days, at these hours. Public holidays count as days off when a country is set below.</string>
+    <string name="settings_workday_hint">Goals marked Workday only appear on these days, at these hours. Public holidays count as days off when a country is set in Settings &gt; Public holidays.</string>
     <string name="settings_downtime">Downtime</string>
     <string name="settings_downtime_hint">It\'s my downtime appears on the pause only at these times, and on weekends and public holidays if switched on. Outside them there are breaks instead: up to 3 a day, 30 minutes at most.</string>
     <string name="settings_downtime_add">Add downtime hours</string>
     <string name="settings_downtime_weekends">Weekends</string>
     <string name="settings_downtime_holidays">Public holidays</string>
-    <string name="settings_holidays">Public holiday calendar</string>
+    <string name="settings_holidays">Public holidays</string>
     <string name="settings_holidays_none">None</string>
-    <string name="settings_holidays_hint">National holidays for %1$d to %2$d are built in, so nothing is downloaded.</string>
+    <string name="settings_holidays_hint">Used by Days off, Workday and Downtime. National holidays for %1$d to %2$d are built in, so nothing is downloaded.</string>
     <string name="settings_time_to">to</string>
-    <string name="settings_cooldown">Cooldown</string>
-    <string name="settings_cooldown_hint">After you continue to an app, GoalGate will not ask again for that app during this time.</string>
-    <string name="cooldown_minutes">%1$d min</string>
-    <string name="settings_time_check">Time check</string>
-    <string name="time_check_off">Off</string>
-    <string name="settings_time_check_hint">If you stay in an app this long after continuing, GoalGate pauses you again. Stepping away for less than a minute does not reset the clock.</string>
-    <string name="settings_engine">Detection engine</string>
-    <string name="engine_usage_title">Engine A: Usage access</string>
-    <string name="engine_usage_description">Checks which app is open about three times a second. Shows a permanent notification.</string>
-    <string name="engine_accessibility_title">Engine B: Accessibility</string>
-    <string name="engine_accessibility_description">Android tells GoalGate the moment an app opens, which is usually faster. It reads only the app name.</string>
-    <string name="settings_permissions">Permissions for this engine</string>
-    <string name="settings_help">Help</string>
+    <string name="settings_engine">How GoalGate notices apps</string>
+    <string name="engine_usage_title">Usage access</string>
+    <string name="engine_usage_description">Recommended. Works on every phone and shows one quiet notification.</string>
+    <string name="engine_accessibility_title">Accessibility</string>
+    <string name="engine_accessibility_description">Android tells GoalGate the moment an app opens, which can be a little faster.</string>
+    <string name="settings_permissions">Permissions</string>
     <string name="manual_open">User guide</string>
-    <string name="manual_open_desc">How GoalGate works, every setting, and fixes for common problems.</string>
     <string name="legal_title">About &amp; legal</string>
-    <string name="legal_desc">Privacy policy, open-source licences, trademarks.</string>
-    <string name="settings_data">Data</string>
     <string name="reset_title">Reset GoalGate</string>
-    <string name="reset_desc">Delete your goals, records and settings, and start setup again.</string>
     <string name="reset_confirm_title">Reset GoalGate?</string>
     <string name="reset_confirm_body">This deletes your goals, chosen apps, answers, reflections and settings, and starts setup again. It cannot be undone. Permissions you allowed in Android settings stay on.</string>
     <string name="reset_confirm">Reset</string>
     <string name="reset_cancel">Cancel</string>
     <string name="settings_version">GoalGate %1$s</string>
 
-    <!-- About and legal (Settings > Help) -->
+    <!-- About and legal (Settings) -->
     <string name="licences_title">Open-source licences</string>
     <string name="licences_intro">GoalGate is built with these open-source components. Tap one to read its licence.</string>
     <string name="trademarks_t">Trademarks</string>
@@ -290,13 +308,13 @@
     <!-- Privacy policy -->
     <string name="privacy_title">Privacy policy</string>
     <string name="privacy_effective">Effective: %1$s</string>
-    <string name="privacy_date">16 November 2026</string>
+    <string name="privacy_date">23 December 2026</string>
     <string name="privacy_summary_t">Summary</string>
     <string name="privacy_summary">GoalGate does not collect, upload or share any personal information. Everything it records stays on your phone.</string>
     <string name="privacy_stored_t">What GoalGate stores on your phone</string>
-    <string name="privacy_stored">Your goals, their optional \"why\" lines and steps, exactly as you typed them, when each goal applies, and when you checked off a step or marked a goal achieved; the apps you choose; and, each time the pause appears: the app\'s name, the time, how long the pause took to appear, which goal you picked (or none), your answer (Yes, Maybe, No, or downtime or a break with its length), which reflection line was shown, and whether you chose Close or Continue; and your settings, including your workday and downtime hours. This is kept in GoalGate\'s private storage, which other apps cannot read.</string>
+    <string name="privacy_stored">Your goals, their optional \"why\" lines and steps, exactly as you typed them, when each goal applies, and when you checked off a step or marked a goal achieved; the apps you choose; and, each time the pause appears: the app\'s name, the time, how long the pause took to appear, which goal you picked (or none), your answer (Yes, Maybe, No, or downtime or a break with its length), which reflection line was shown, and whether you closed the app or opened it, and for how many minutes; the time that is running now; and your settings, including your workday and downtime hours. This is kept in GoalGate\'s private storage, which other apps cannot read.</string>
     <string name="privacy_read_t">What GoalGate reads</string>
-    <string name="privacy_read">To know when you open a chosen app, GoalGate reads the name of the app in front, using Android\'s usage access or accessibility service (you choose which in Settings). It never reads what is on your screen, what you type in other apps, your messages or your passwords.</string>
+    <string name="privacy_read">To know when you open a chosen app, GoalGate reads the name of the app in front (with the accessibility service, also the technical name of the window that opened, to tell a real screen from a pop-up), using Android\'s usage access or accessibility service (you choose which in Settings). It never reads what is on your screen, what you type in other apps, your messages or your passwords.</string>
     <string name="privacy_sent_t">What leaves your phone</string>
     <string name="privacy_sent">Nothing. GoalGate has no internet permission, no account, no advertising, no analytics and no third-party services. Android backup is turned off for GoalGate, so its data is not copied to the cloud.</string>
     <string name="privacy_delete_t">Deleting your data</string>
@@ -312,7 +330,7 @@
     <string name="manual_title">User guide</string>
     <string name="manual_back">Back</string>
     <string name="manual_how_t">How GoalGate works</string>
-    <string name="manual_how">When you open an app you chose, GoalGate shows your goals first. Tap the one you\'re working on, answer one question about the app, then tap Close to go to your home screen, or Continue to open the app. GoalGate never blocks an app.</string>
+    <string name="manual_how">When you open an app you chose, GoalGate shows your goals first. Tap the one you are working on and answer one question. Then close the app, or open it for as long as you decide. GoalGate never blocks an app.</string>
     <string name="manual_goals_t">Your goals</string>
     <string name="manual_goals">Write up to five goals in the Goals tab, each up to 60 characters, with an optional one-line \"why\". GoalGate shows them exactly as you wrote them. Mark a goal Workday to see it only during your workday (Settings &gt; Workday). A goal can also list steps in order: the first one not yet done appears with the goal, and you check it off in the Goals tab. Use the arrows to change the order, Edit to change or delete a goal, and Achieved when you reach one.</string>
     <string name="manual_apps_t">Choosing apps</string>
@@ -320,33 +338,31 @@
     <string name="manual_pause_t">The pause</string>
     <string name="manual_pause">First, tap the goal you\'re working on, or None right now. Then you see that goal on its own, the app\'s name, and one question that asks whether opening the app helps this goal. If you tap None right now, the question changes to what you are opening the app for, with answers to match: something specific, not sure, or habit, boredom or avoiding something.</string>
     <string name="manual_answers_t">Yes, Maybe or No</string>
-    <string name="manual_answers">There is no wrong answer, and No never blocks the app. After you answer, a short line appears that fits your answer. In Settings &gt; Tone you can choose how it speaks: Gentle or Direct. Settings &gt; Reflection lines can add a Korean version.</string>
+    <string name="manual_answers">There is no wrong answer, and No never blocks the app. After you answer, a short line appears that fits your answer. In Settings &gt; The pause you can choose how it speaks, Gentle or Direct, and add a Korean version of the reflection lines.</string>
     <string name="manual_daysoff_t">Days off</string>
-    <string name="manual_daysoff">In Settings &gt; Days off, switch GoalGate off on weekends and public holidays. On those days there are no pauses and no time checks, and the Goals tab says that GoalGate is off today. This is different from downtime, which still pauses you but offers rest first. Public holidays need a country, chosen under Settings &gt; Downtime.</string>
+    <string name="manual_daysoff">In Settings &gt; Days off, switch GoalGate off on weekends and public holidays. On those days there are no pauses, and the Goals tab says that GoalGate is off today. This is different from downtime, which still pauses you but offers rest first. For public holidays, choose a country in Settings &gt; Public holidays.</string>
     <string name="manual_downtime_t">Downtime</string>
-    <string name="manual_downtime">It\'s my downtime appears on the pause only during the downtime you set in Settings &gt; Downtime: daily hours, and weekends and public holidays if you switch them on. Tap it, then choose 15, 30 or 60 minutes. Continue opens the app with no wait, and GoalGate leaves all your chosen apps alone for that time. If you are still in a chosen app when the time is up, one check asks whether to keep going. Outside those times the option is not shown.</string>
+    <string name="manual_downtime">It\'s my downtime appears on the pause only during the downtime you set in Settings &gt; Downtime: daily hours, and weekends and public holidays if you switch them on. Tap it, then 15, 30 or 60 minutes. GoalGate leaves all your chosen apps alone for that time. If you are still in a chosen app when it is up, one screen asks whether this is a good place to stop.</string>
     <string name="manual_breaks_t">Breaks</string>
-    <string name="manual_breaks">Outside your downtime, the pause offers Take a break instead. You get 3 breaks a day, each 10, 20 or 30 minutes. It works like downtime: Continue opens the app with no wait, and GoalGate stays quiet in all your chosen apps until the break is over, then asks once whether to keep going. A break counts once you continue with it; choosing one and then tapping Close does not use it. When all 3 are used, the row turns grey and no more breaks are offered until the next day.</string>
-    <string name="manual_close_t">Close or Continue</string>
-    <string name="manual_close">Close takes you to the home screen. Continue opens the app. The 3rd time you go into the same app within an hour, Continue waits 5 seconds (10 seconds from the 5th time). Only the times you tapped Continue count, so closing never makes the next wait longer. Close always works straight away.</string>
-    <string name="manual_cooldown_t">Cooldown</string>
-    <string name="manual_cooldown">After you continue to an app, GoalGate does not ask again for that app for 1, 5 or 15 minutes. Change it in Settings &gt; Cooldown. Stepping out to another app for a moment (the share sheet, a photo picker, a link, a call) and coming straight back within a minute is not a new open either. Going through the home screen is.</string>
-    <string name="manual_timecheck_t">Time check</string>
-    <string name="manual_timecheck">Optional. If you keep using an app for 5, 15 or 30 minutes after continuing, GoalGate pauses you again. Leaving the app for less than a minute does not reset the clock. Turn it on in Settings &gt; Time check.</string>
+    <string name="manual_breaks">Outside your downtime, the pause offers Take a break instead. You get 3 breaks a day, each 10, 20 or 30 minutes, and it covers all your chosen apps. A break counts once you tap its length. When all 3 are used, the row turns grey until the next day.</string>
+    <string name="manual_close_t">Closing and opening</string>
+    <string name="manual_close">Close is on every step of the pause and takes you to the home screen. After you answer, tap 5, 15, 30 or 60 min to open the app for that long. If you want more friction, switch on Settings &gt; The pause &gt; Slow down repeat opens: from the 3rd time you open the same app within an hour you wait 5 seconds, and 10 seconds from the 5th.</string>
+    <string name="manual_timecheck_t">When a pause appears</string>
+    <string name="manual_timecheck">There is one rule: a pause appears when you open a chosen app and no time is running for it. When you open the app, you choose 5, 15, 30 or 60 minutes. Until that time is up, nothing interrupts you, even if you switch videos, go to another app or lock the phone. The time keeps running on the clock. You can see it in the notification and in the Goals tab, and end it early in both places. If you are still in the app when it is up, one screen asks whether this is a good place to stop. If you have already left, nothing happens.</string>
     <string name="manual_reflections_t">Reflections</string>
-    <string name="manual_reflections">The Reflections tab shows the last seven days: how often you answered Yes, Maybe and No, which goals you picked, how often you chose Close, and each app\'s week. One sentence sums up the week. There are no scores and no streaks.</string>
+    <string name="manual_reflections">The Reflections tab shows the last seven days: how often you closed or opened your apps each day, how you answered, which goals you picked, and how much time you gave each app. There are no scores and no streaks.</string>
     <string name="manual_widget_t">Home-screen widget</string>
     <string name="manual_widget">Touch and hold an empty part of your home screen, tap Widgets, then choose GoalGate. It shows the goal you picked most recently today, or your first goal if you haven\'t picked one yet. Tap Check in to open the Goals tab.</string>
-    <string name="manual_engines_t">Detection engines</string>
-    <string name="manual_engines">Engine A (usage access) works on every phone and shows a permanent, silent notification. Engine B (accessibility) is usually faster. Switch in Settings &gt; Detection engine. The permissions each engine needs are listed below it.</string>
+    <string name="manual_engines_t">How GoalGate notices apps</string>
+    <string name="manual_engines">Usage access works on every phone and shows a permanent, silent notification. Accessibility can be a little faster. Switch in Settings &gt; Permissions and detection. The permissions each one needs are listed there.</string>
     <string name="manual_trouble_t">If the pause stops appearing</string>
-    <string name="manual_trouble">1. In Settings, check that every item under Permissions for this engine shows Done.\n2. On Samsung phones, go to Settings &gt; Battery &gt; Background usage limits &gt; Never sleeping apps and add GoalGate.\n3. If the Engine B switch is greyed out, follow the steps shown under the accessibility permission in Settings.</string>
+    <string name="manual_trouble">1. In Settings &gt; Permissions and detection, check that every permission shows Done.\n2. On Samsung phones, go to Settings &gt; Battery &gt; Background usage limits &gt; Never sleeping apps and add GoalGate.\n3. If the accessibility switch is greyed out, follow the steps shown under that permission.</string>
     <string name="manual_reset_t">Starting over</string>
     <string name="manual_reset">Settings &gt; Reset GoalGate deletes your goals, records and settings and starts setup again. Permissions you allowed stay on, so setup skips those steps.</string>
     <string name="manual_privacy_t">Privacy</string>
     <string name="manual_privacy">GoalGate has no account and no internet access. Your goals, answers and reflections stay on this phone. Uninstalling GoalGate deletes all of it.</string>
     <string name="manual_language_t">Language</string>
-    <string name="manual_language">GoalGate speaks English and Korean. In Settings &gt; Language, choose one for GoalGate alone, or choose System to follow your phone. Settings &gt; Theme works the same way for Light and Dark.</string>
+    <string name="manual_language">GoalGate speaks English and Korean. In Settings &gt; Theme and language, choose one for GoalGate alone, or choose System to follow your phone. Light and Dark work the same way.</string>
 
     <!-- Permissions -->
     <string name="perm_allow">Allow</string>
@@ -356,9 +372,9 @@
     <string name="perm_overlay_title">Display over other apps</string>
     <string name="perm_overlay_reason">So the pause can appear on top of the app you opened.</string>
     <string name="perm_notifications_title">Notifications</string>
-    <string name="perm_notifications_reason">Shows one quiet notification while GoalGate is watching.</string>
+    <string name="perm_notifications_reason">Shows the time you have left in an app.</string>
     <string name="perm_accessibility_title">Accessibility service</string>
-    <string name="perm_accessibility_reason">Tells GoalGate the name of the app in front. Nothing else is read.</string>
+    <string name="perm_accessibility_reason">Tells GoalGate which app is in front. It never sees what is on your screen.</string>
     <!-- Help when Android blocks the accessibility switch ("Restricted setting"). -->
     <string name="restricted_title">Switch greyed out?</string>
     <string name="restricted_body">Android blocks accessibility for apps installed outside the Play Store until you allow it.</string>
@@ -374,7 +390,7 @@
     <string name="disclosure_why_title">Why GoalGate asks for it</string>
     <string name="disclosure_why_body">GoalGate uses Android\'s Accessibility API only to notice when you open one of the apps you chose, so it can show your goals and the pause.</string>
     <string name="disclosure_what_title">What it reads</string>
-    <string name="disclosure_what_body">Only the name of the app that is in front, for example \"Instagram\".</string>
+    <string name="disclosure_what_body">Only which app is in front, for example \"Instagram\", and the technical name of the window that opened, to tell a real screen from a pop-up.</string>
     <string name="disclosure_not_title">What it never reads</string>
     <string name="disclosure_not_body">It never reads what is on your screen: messages, passwords, typing, or anything else inside your apps. The service is built without access to screen content.</string>
     <string name="disclosure_where_title">Where the data goes</string>
@@ -382,7 +398,7 @@
     <string name="disclosure_agree">I agree, open settings</string>
     <string name="disclosure_decline">Not now</string>
     <string name="accessibility_service_label">GoalGate</string>
-    <string name="accessibility_service_description">GoalGate uses this service only to see which app is in front, so it can show your goals when you open an app you chose. It does not read anything on your screen, and no data leaves your phone.</string>
+    <string name="accessibility_service_description">GoalGate uses this service only to see which app is in front, so it can show your goals when you open an app you chose. It cannot read what is on your screen, and no data leaves your phone.</string>
 
     <!-- App picker -->
     <string name="apps_title">Your apps</string>
@@ -404,6 +420,15 @@
     <string name="notification_channel_name">App detection</string>
     <string name="notification_title">GoalGate is on</string>
     <string name="notification_text">Watching for the apps you chose.</string>
+    <string name="pass_channel">Time running</string>
+    <string name="pass_break">Break</string>
+    <string name="pass_downtime">Downtime</string>
+    <string name="pass_notification_title">%1$s, until %2$s</string>
+    <string name="pass_notification_text">No interruptions until then.</string>
+    <string name="pass_end_now">End now</string>
+    <string name="pass_until">until %1$s</string>
+    <string name="pass_until_all">All chosen apps, until %1$s</string>
+    <string name="pass_left_description">%1$d min left</string>
 
     <!-- Hidden debug screen -->
     <string name="debug_title">Debug</string>
@@ -415,7 +440,6 @@
     <string name="debug_no_data">No data</string>
     <string name="debug_clear">Clear the log</string>
     <string name="debug_back">Back to Settings</string>
-    <string name="debug_time_checks">Time checks: %1$d (not included in the delays above)</string>
     <string name="debug_log">Trigger log</string>
     <string name="debug_no_answer">no answer</string>
 

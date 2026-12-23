@@ -12,6 +12,7 @@ import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
 import androidx.core.content.ContextCompat
+import com.goalgate.app.data.Engine
 
 /**
  * Checks for each special permission GoalGate needs, and the system
@@ -50,6 +51,12 @@ object Permissions {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
             PackageManager.PERMISSION_GRANTED
+
+    /** Everything [engine] cannot work without. If this is false, no pause can appear. */
+    fun canDetect(context: Context, engine: Engine): Boolean = when (engine) {
+        Engine.USAGE -> hasUsageAccess(context) && canDrawOverlays(context)
+        Engine.ACCESSIBILITY -> isAccessibilityServiceOn(context)
+    }
 
     /** Engine B: has the user switched on our accessibility service? */
     fun isAccessibilityServiceOn(context: Context): Boolean {

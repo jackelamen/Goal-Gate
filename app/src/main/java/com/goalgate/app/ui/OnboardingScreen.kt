@@ -67,21 +67,22 @@ import androidx.compose.ui.unit.sp
 import com.goalgate.app.R
 
 /** The screens of the first-run setup, in order. */
-private enum class Step { WELCOME, OVERLAY, USAGE, NOTIFICATIONS, BATTERY, GOALS, APPS, READY }
+private enum class Step { WELCOME, GOALS, APPS, OVERLAY, USAGE, NOTIFICATIONS, BATTERY, READY }
 
 /**
  * First-run setup. One thing per screen, so nobody needs other instructions:
  *
  *   WELCOME        what GoalGate does
+ *   GOALS          write at least one goal (up to 5), each with an optional "why"
+ *   APPS           choose at least one app
  *   OVERLAY        "Display over other apps" (system settings, comes back by itself)
  *   USAGE          "Usage access"            (system settings, comes back by itself)
  *   NOTIFICATIONS  one tap on a system pop-up (Android 13+ only)
  *   BATTERY        one tap on a system pop-up
- *   GOALS          write at least one goal (up to 5), each with an optional "why"
- *   APPS           choose at least one app
  *   READY          what to do next
  *
- * OVERLAY comes before USAGE on purpose: once GoalGate may display over other
+ * Goals and apps come first, so the user knows what the permissions are for
+ * by the time Android asks. OVERLAY comes before USAGE on purpose: once GoalGate may display over other
  * apps, Android also lets it bring itself back to the front, which is how the
  * USAGE step can return here automatically.
  * Steps that are already done are skipped. Back goes to the previous screen.
@@ -517,14 +518,6 @@ private fun bringGoalGateBack(context: Context) {
     } catch (e: Exception) {
         // Not allowed on this phone: the user presses Back, and ON_RESUME continues.
     }
-}
-
-/** "com.instagram.android" -> "Instagram". */
-private fun appLabel(context: Context, packageName: String): String = try {
-    val pm = context.packageManager
-    pm.getApplicationLabel(pm.getApplicationInfo(packageName, 0)).toString()
-} catch (e: Exception) {
-    ""
 }
 
 /**

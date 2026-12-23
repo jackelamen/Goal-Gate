@@ -17,14 +17,14 @@ class GoalGateApp : Application() {
     override fun onCreate() {
         super.onCreate()
         AppAppearance.theme = settings.themeMode
-        // Load the cooldowns and time-check clocks saved before the last restart.
+        // Load the time that was running before the last restart.
         GateController.init(this)
     }
 
     /** The Room database. "by lazy" means it is opened the first time it is used. */
     val database: AppDatabase by lazy { AppDatabase.create(this) }
 
-    /** The user's settings (tone, cooldown, engine...). */
+    /** The user's settings (tone, engine, schedule...). */
     val settings: Settings by lazy { Settings(this) }
 
     /**

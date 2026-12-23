@@ -4,7 +4,6 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -35,18 +36,18 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.goalgate.app.GoalGateApp
 import com.goalgate.app.R
 import com.goalgate.app.data.Answer
 import com.goalgate.app.data.AppWeek
+import com.goalgate.app.data.DayCount
 import com.goalgate.app.data.DayPart
 import com.goalgate.app.data.Goal
 import com.goalgate.app.data.GoalCount
@@ -57,6 +58,8 @@ import com.goalgate.app.data.nextSteps
 import com.goalgate.app.ui.theme.LocalAccent
 import com.goalgate.app.ui.theme.SkyViolet
 import com.goalgate.app.ui.theme.goalColor
+import java.time.format.TextStyle
+import java.util.Locale
 
 /**
  * The Reflections tab: the last seven days, described plainly.
@@ -133,25 +136,29 @@ internal fun ReflectionsContent(week: Week, goals: List<Goal>, nextSteps: Map<Lo
             }
         }
 
-        // --- The ledger ---
-        Spacer(Modifier.height(28.dp))
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        CountRow(stringResource(R.string.reflections_pauses), week.pauses, started)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        CountRow(stringResource(R.string.reflections_closes), week.closes, started)
-        HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-        CountRow(stringResource(R.string.reflections_continues), week.continues, started)
-        // Downtime is counted on its own: it is rest the user chose, not an answer.
-        if (week.downtimes > 0) {
+        // --- Day by day ---
+        Spacer(Modifier.height(32.dp))
+        DayChart(week.days, started)
+
+        // --- The numbers, in one card ---
+        Spacer(Modifier.height(32.dp))
+        Column(Modifier.fillMaxWidth().card().padding(horizontal = 20.dp, vertical = 4.dp)) {
+            CountRow(stringResource(R.string.reflections_closes), week.closes, started)
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            DowntimeRow(
-                stringResource(R.string.reflections_downtime), week.downtimes,
-                stringResource(R.string.reflections_downtime_minutes, week.downtimeMinutes / 60, week.downtimeMinutes % 60),
-            )
-        }
-        if (week.breaks > 0) {
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-            DowntimeRow(stringResource(R.string.reflections_breaks), week.breaks, stringResource(R.string.reflections_break_minutes, week.breakMinutes))
+            CountRow(stringResource(R.string.reflections_continues), week.continues, started)
+            if (week.appMinutes > 0) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ValueRow(stringResource(R.string.reflections_time_given), null, duration(week.appMinutes))
+            }
+            // Rest is counted on its own: the user chose it, and it is not an answer.
+            if (week.downtimes > 0) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ValueRow(stringResource(R.string.reflections_downtime), duration(week.downtimeMinutes), week.downtimes.toString())
+            }
+            if (week.breaks > 0) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                ValueRow(stringResource(R.string.reflections_breaks), duration(week.breakMinutes), week.breaks.toString())
+            }
         }
 
         // --- Goals this week ---
@@ -229,7 +236,7 @@ private fun CountRow(label: String, value: Int, started: Boolean) {
     val shown by animateIntAsState(if (started) value else 0, tween(900), label = "count")
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
+        modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
     ) {
         Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
         Text(shown.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
@@ -282,69 +289,123 @@ private fun GoalWeekRow(count: GoalCount, goals: List<Goal>, nextStep: String?, 
     }
 }
 
-/** "Downtime you chose: 3, 1 h 45 min in all" (also used for breaks). */
+/** A label with an optional second line, and a value on the right. */
 @Composable
-private fun DowntimeRow(label: String, times: Int, detail: String) {
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier.fillMaxWidth().padding(vertical = 18.dp),
-    ) {
+private fun ValueRow(label: String, detail: String?, value: String) {
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp)) {
         Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
-            Text(
-                detail,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
+            if (detail != null) {
+                Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
-        Text(times.toString(), style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onBackground)
+        Text(value, style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(start = 12.dp))
     }
 }
 
-/** The name and icon of an installed app, or the package name if it was uninstalled. */
+/** 95 -> "1 h 35 min", 20 -> "20 min". */
 @Composable
-private fun rememberAppInfo(packageName: String): Pair<String, ImageBitmap?> {
-    val context = LocalContext.current
-    return remember(packageName) {
-        try {
-            val pm = context.packageManager
-            val info = pm.getApplicationInfo(packageName, 0)
-            pm.getApplicationLabel(info).toString() to pm.getApplicationIcon(info).toBitmap(96, 96).asImageBitmap()
-        } catch (e: Exception) {
-            packageName to null
+private fun duration(minutes: Int): String =
+    if (minutes < 60) stringResource(R.string.minutes_short, minutes)
+    else stringResource(R.string.reflections_hours_minutes, minutes / 60, minutes % 60)
+
+/**
+ * Seven days as columns: below, the times the user closed the app at the
+ * pause; on top of that, the times they opened it. Neither is marked good or
+ * bad: closed is the accent only because it is what the user is practising.
+ */
+@Composable
+private fun DayChart(days: List<DayCount>, started: Boolean) {
+    val accent = LocalAccent.current.accent
+    val quiet = MaterialTheme.colorScheme.outline
+    val most = days.maxOfOrNull { it.closed + it.opened }?.coerceAtLeast(1) ?: return
+    val grow by animateFloatAsState(if (started) 1f else 0f, tween(800, easing = FastOutSlowInEasing), label = "chart")
+
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        SectionLabel(stringResource(R.string.reflections_chart_title), modifier = Modifier.weight(1f))
+        LegendDot(accent, stringResource(R.string.reflections_closed))
+        Spacer(Modifier.width(16.dp))
+        LegendDot(quiet, stringResource(R.string.reflections_opened))
+    }
+    Spacer(Modifier.height(16.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
+        for ((index, day) in days.withIndex()) {
+            val today = index == days.lastIndex
+            val name = day.date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.getDefault())
+            val description = stringResource(R.string.reflections_day_description, name, day.closed, day.opened)
+            val total = day.closed + day.opened
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier.weight(1f).clearAndSetSemantics { contentDescription = description },
+            ) {
+                Text(
+                    if (total > 0) total.toString() else "",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Spacer(Modifier.height(4.dp))
+                val shape = RoundedCornerShape(5.dp)
+                val bar = Modifier.fillMaxWidth(0.62f)
+                if (total == 0) {
+                    Box(bar.height(4.dp).background(MaterialTheme.colorScheme.outlineVariant, shape))
+                } else {
+                    val unit = 104.dp * grow / most
+                    if (day.opened > 0) Box(bar.height(unit * day.opened).background(quiet, shape))
+                    if (day.opened > 0 && day.closed > 0) Spacer(Modifier.height(2.dp))
+                    if (day.closed > 0) Box(bar.height(unit * day.closed).background(accent, shape))
+                }
+                Spacer(Modifier.height(8.dp))
+                FitText(
+                    name,
+                    MaterialTheme.typography.bodyMedium,
+                    if (today) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun LegendDot(color: Color, text: String) {
+    Box(Modifier.size(9.dp).background(color, CircleShape))
+    Spacer(Modifier.width(6.dp))
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
 /**
- * One app's week: icon, name, and "closed 9 of 23". The fine line underneath
- * fills to the share of pauses where the user chose Close.
+ * One app's week: icon, name, the time given to it, and "closed 9 of 23". The
+ * line underneath fills to the share of pauses where the user chose Close.
  */
 @Composable
 private fun AppWeekRow(week: AppWeek, started: Boolean) {
-    val (label, icon) = rememberAppInfo(week.packageName)
+    val context = LocalContext.current
+    val label = remember(week.packageName) { appLabel(context, week.packageName) }
     val accent = LocalAccent.current.accent
     val share = if (week.pauses == 0) 0f else week.closes.toFloat() / week.pauses
     val fill by animateFloatAsState(if (started) share else 0f, tween(900, easing = FastOutSlowInEasing), label = "appShare")
 
     Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (icon != null) {
-                Image(bitmap = icon, contentDescription = null, modifier = Modifier.size(28.dp))
-                Spacer(Modifier.width(12.dp))
+            AppIcon(rememberAppIcon(week.packageName), Modifier.padding(end = 12.dp), size = 34.dp)
+            Column(Modifier.weight(1f)) {
+                Text(label, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+                Text(
+                    pluralStringResource(R.plurals.stats_app_closed, week.pauses, week.closes, week.pauses),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
-            Text(label, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
-            Text(
-                pluralStringResource(R.plurals.stats_app_closed, week.pauses, week.closes, week.pauses),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                softWrap = false,
-                modifier = Modifier.padding(start = 12.dp),
-            )
+            if (week.minutes > 0) {
+                Text(
+                    duration(week.minutes),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.padding(start = 12.dp),
+                )
+            }
         }
         Spacer(Modifier.height(10.dp))
-        Box(Modifier.fillMaxWidth().height(2.dp).background(MaterialTheme.colorScheme.outlineVariant)) {
+        Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(MaterialTheme.colorScheme.outlineVariant)) {
             Box(Modifier.fillMaxWidth(fill).fillMaxHeight().background(accent))
         }
     }

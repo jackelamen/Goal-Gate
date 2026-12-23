@@ -142,8 +142,9 @@ private fun PermissionRow(title: String, reason: String, granted: Boolean, onAll
         }
         Spacer(Modifier.width(12.dp))
         if (granted) {
-            // Done: the word itself, in the accent, so colour is not the only signal.
-            SectionLabel(stringResource(R.string.perm_done), color = accent, modifier = Modifier.padding(end = 8.dp))
+            // Done: a tick and the word, so colour is not the only signal.
+            Tick(accent, Modifier.padding(end = 6.dp))
+            SectionLabel(stringResource(R.string.perm_done), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 8.dp))
         } else {
             OutlinedButton(
                 onClick = onAllow,

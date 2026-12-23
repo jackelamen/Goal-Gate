@@ -50,18 +50,14 @@ class Settings(context: Context) {
         get() = Tone.entries.firstOrNull { it.name == prefs.getString("tone", null) } ?: Tone.GENTLE
         set(value) = prefs.edit().putString("tone", value.name).apply()
 
-    /** After "Continue", don't ask again for the same app for this many minutes (1, 5 or 15). */
-    var cooldownMinutes: Int
-        get() = prefs.getInt("cooldownMinutes", 5)
-        set(value) = prefs.edit().putInt("cooldownMinutes", value).apply()
-
     /**
-     * Time check: after "Continue", ask again if the user is still in the app
-     * after this many minutes. 0 means off.
+     * "Slow down repeat opens": from the 3rd opening of the same app within an
+     * hour, the pause waits a few seconds before it lets the user in (see
+     * continueDelaySeconds). Off unless the user asks for it.
      */
-    var sessionLimitMinutes: Int
-        get() = prefs.getInt("sessionLimitMinutes", 0)
-        set(value) = prefs.edit().putInt("sessionLimitMinutes", value).apply()
+    var slowRepeatOpens: Boolean
+        get() = prefs.getBoolean("slowRepeatOpens", false)
+        set(value) = prefs.edit().putBoolean("slowRepeatOpens", value).apply()
 
     /**
      * When the app is in English, also show each reflection line in Korean.
@@ -89,7 +85,7 @@ class Settings(context: Context) {
 
     // ---- Days off (GoalGate does nothing at all) ----
 
-    /** GoalGate is off on Saturdays and Sundays: no pauses, no time checks. */
+    /** GoalGate is off on Saturdays and Sundays: no pauses at all. */
     var daysOffWeekends: Boolean
         get() = prefs.getBoolean("daysOffWeekends", false)
         set(value) = prefs.edit().putBoolean("daysOffWeekends", value).apply()

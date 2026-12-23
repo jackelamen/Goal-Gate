@@ -32,12 +32,11 @@ private val SECTIONS = listOf(
     R.string.manual_apps_t to R.string.manual_apps,
     R.string.manual_pause_t to R.string.manual_pause,
     R.string.manual_answers_t to R.string.manual_answers,
+    R.string.manual_close_t to R.string.manual_close,
+    R.string.manual_timecheck_t to R.string.manual_timecheck,
     R.string.manual_daysoff_t to R.string.manual_daysoff,
     R.string.manual_downtime_t to R.string.manual_downtime,
     R.string.manual_breaks_t to R.string.manual_breaks,
-    R.string.manual_close_t to R.string.manual_close,
-    R.string.manual_cooldown_t to R.string.manual_cooldown,
-    R.string.manual_timecheck_t to R.string.manual_timecheck,
     R.string.manual_reflections_t to R.string.manual_reflections,
     R.string.manual_widget_t to R.string.manual_widget,
     R.string.manual_engines_t to R.string.manual_engines,
@@ -54,15 +53,7 @@ fun ManualScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize().systemBarsPadding().readableWidth(),
     ) {
         item {
-            // A visible way back, as well as the phone's Back gesture.
-            TextButton(onClick = onBack, modifier = Modifier.padding(start = 0.dp)) {
-                Text(
-                    "‹ " + stringResource(R.string.manual_back),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                )
-            }
-            Spacer(Modifier.height(12.dp))
+            BackLink(onBack)
             Text(
                 stringResource(R.string.manual_title),
                 style = MaterialTheme.typography.headlineLarge,

@@ -24,6 +24,7 @@ import com.goalgate.app.data.pickLine
 import com.goalgate.app.data.renumber
 import com.goalgate.app.data.todaysGoal
 import com.goalgate.app.data.weekByApp
+import com.goalgate.app.data.weekByDay
 import com.goalgate.app.data.weekSentence
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -277,5 +278,32 @@ class LogicTest {
         assertEquals(5L, percentile(values, 50))
         assertEquals(9L, percentile(values, 90))
         assertNull(percentile(emptyList(), 50))
+    }
+
+    @Test
+    fun weekByDay_hasSevenDays_andCountsATimeUpScreenOnlyWhenClosed() {
+        val now = java.time.ZonedDateTime.of(2026, 11, 25, 12, 0, 0, 0, utc).toInstant().toEpochMilli()
+        val day = 24 * 3_600_000L
+        val opened = TriggerLog.ACTION_CONTINUE
+        val logs = listOf(
+            log(now, action = TriggerLog.ACTION_CLOSE),
+            log(now - 1, action = opened).copy(passMinutes = 15),
+            // "A little longer" on the time-is-up screen: more time, but not another open.
+            log(now - 2, action = opened).copy(reason = TriggerLog.REASON_TIME_CHECK, passMinutes = 5),
+            log(now - 6 * day, action = TriggerLog.ACTION_CLOSE), // the first day still counts, all of it
+            log(now - 6 * day - 12 * 3_600_000L + 1, action = opened).copy(passMinutes = 60),
+            log(now - 7 * day, action = opened).copy(passMinutes = 60), // too old
+        )
+        val days = weekByDay(logs, now, utc)
+        assertEquals(7, days.size)
+        assertEquals(java.time.LocalDate.of(2026, 11, 19), days.first().date)
+        assertEquals(listOf(1, 1), listOf(days.first().closed, days.first().opened))
+        assertEquals(listOf(1, 1), listOf(days.last().closed, days.last().opened))
+        assertEquals(0, days.subList(1, 6).sumOf { it.closed + it.opened })
+
+        val week = computeWeek(logs, now, utc)
+        assertEquals(2, week.continues)
+        assertEquals(80, week.appMinutes)
+        assertEquals(80, week.apps.single().minutes)
     }
 }

@@ -1,20 +1,11 @@
 package com.goalgate.app
 
-import android.app.Application
-import android.content.Context
-import android.os.PowerManager
-import androidx.test.core.app.ApplicationProvider
-import com.goalgate.app.data.AppDatabase
 import com.goalgate.app.data.Engine
-import com.goalgate.app.data.TriggerLog
-import com.goalgate.app.detection.ForegroundProbe
-import com.goalgate.app.detection.ForegroundProbe.Event
 import com.goalgate.app.detection.GateController
+import com.goalgate.app.detection.PassKind
 import com.goalgate.app.ui.PauseActivity
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -22,240 +13,315 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowLooper
-import java.util.concurrent.TimeUnit
+import java.util.Random
 
-/**
- * "GoalGate doesn't always have a logical reason why it pops up": each test
- * replays what a phone reports in one of those moments, through the real
- * GateController, and counts the pauses that open.
- */
+/** THE RULE, played out as real days: a pause appears when a chosen app is opened and no time is running for it. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35])
 class DetectionLogicTest {
 
-    private val app: Application = ApplicationProvider.getApplicationContext()
-    private val insta = "com.instagram.android"
-    private val home = "com.sec.android.app.launcher"
-    private val shareSheet = "com.android.intentresolver"
-    private val photos = "com.google.android.apps.photos"
-    private val settings get() = (app as GoalGateApp).settings
-
-    /** What Android's activity log says, as the test sets it. Null: no usage access. */
-    private var log: List<Event>? = null
+    private lateinit var g: GateHarness
+    private val nothing = emptyList<String>()
 
     @Before
     fun setUp() {
-        GateController.resetForTest(app, setOf(insta))
-        val base = 1_800_000_000_000L
-        GateController.clock = { base + android.os.SystemClock.uptimeMillis() }
-        GateController.readLog = { _, _ -> log }
-        GateController.isHome = { _, pkg -> pkg == home }
-        shadowOf(app.getSystemService(Context.POWER_SERVICE) as PowerManager).setIsInteractive(true)
-        settings.sessionLimitMinutes = 0
-        drainPauses()
+        g = GateHarness()
+        g.open(g.home)
+        g.pass(5_000)
     }
 
-    @After
-    fun tearDown() {
-        settings.sessionLimitMinutes = 0
+    @Test
+    fun openingAChosenApp_pausesAtOnce_otherAppsNever() {
+        g.open(g.youtube)
+        assertEquals(listOf("OPEN"), g.shown())
+        g.open(g.home); g.pass(5_000)
+        g.open(g.messages); g.pass(5_000)
+        assertEquals(nothing, g.shown())
     }
 
-    private fun now() = GateController.clock()
-    private fun report(pkg: String) = GateController.onForegroundApp(app, pkg, now(), Engine.ACCESSIBILITY)
-    private fun advance(ms: Long) = ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
+    // --- While time is running, nothing interrupts ---
 
-    private fun drainPauses(): List<String> {
-        val reasons = mutableListOf<String>()
-        while (true) {
-            val intent = shadowOf(app).nextStartedActivity ?: break
-            if (intent.component?.className == PauseActivity::class.java.name) {
-                reasons += intent.getStringExtra("reason") ?: TriggerLog.REASON_OPEN
+    @Test
+    fun changingVideos_neverPauses_withEitherEngine() {
+        for (engine in Engine.entries) for (log in listOf(true, false)) {
+            g = GateHarness().also { it.engine = engine; it.hasLog = log }
+            g.openFor(g.youtube, 30)
+            g.shown()
+            // 25 minutes of videos. Swiping up on Shorts touches the home gesture: the
+            // launcher flashes up, then YouTube again. This used to pause after 5 minutes.
+            repeat(100) {
+                g.report(g.youtube)
+                g.pass(14_000)
+                g.report(g.home); g.pass(300); g.report(g.youtube)
+                g.pass(700)
+            }
+            assertEquals("$engine, log $log", nothing, g.shown())
+        }
+    }
+
+    @Test
+    fun leavingAndComingBack_whileTimeIsRunning_neverPauses() {
+        g.openFor(g.youtube, 15)
+        g.shown()
+        g.open(g.messages); g.waitMinutes(3)
+        g.open(g.youtube); g.waitMinutes(1)
+        g.open(g.home); g.waitMinutes(4)
+        g.open(g.youtube); g.waitMinutes(1)
+        g.lock(); g.waitMinutes(2)
+        g.unlockInto(g.youtube); g.waitMinutes(1)
+        assertEquals(nothing, g.shown())
+    }
+
+    @Test
+    fun timeForOneApp_doesNotOpenAnother() {
+        g.openFor(g.youtube, 30)
+        g.shown()
+        g.open(g.instagram)
+        assertEquals(listOf("OPEN"), g.shown())
+        // And back in YouTube, its own time is still running.
+        g.open(g.home); g.pass(5_000)
+        g.open(g.youtube); g.pass(5_000)
+        assertEquals(nothing, g.shown())
+    }
+
+    // --- When the time is up ---
+
+    @Test
+    fun timeUp_stillInTheApp_showsOneScreen_withTheGoalAndTheMinutes() {
+        g.openFor(g.youtube, 15, goal = 42)
+        g.shown()
+        g.waitMinutes(14)
+        assertEquals(nothing, g.shown())
+        g.waitMinutes(2)
+        val intents = g.shownIntents()
+        assertEquals(1, intents.size)
+        assertEquals("TIME_CHECK", intents[0].getStringExtra("reason"))
+        assertEquals(15, intents[0].getIntExtra("minutesUsed", 0))
+        assertEquals(42L, intents[0].getLongExtra("goal", 0))
+        // A little longer: quiet again, then one more screen.
+        g.open(g.own); g.pass(3_000)
+        GateController.openFor(g.youtube, 5, 42)
+        g.open(g.youtube); g.waitMinutes(4)
+        assertEquals(nothing, g.shown())
+        g.waitMinutes(2)
+        assertEquals(listOf("TIME_CHECK"), g.shown())
+    }
+
+    @Test
+    fun timeUp_afterTheUserLeft_isSilent_andTheNextOpenPauses() {
+        g.openFor(g.youtube, 5)
+        g.shown()
+        g.waitMinutes(3)
+        g.open(g.home)
+        g.waitMinutes(30)
+        assertEquals(nothing, g.shown())
+        g.open(g.youtube)
+        assertEquals(listOf("OPEN"), g.shown())
+    }
+
+    @Test
+    fun timeUp_whileClosingTheApp_isSilent() {
+        g.openFor(g.youtube, 5)
+        g.shown()
+        g.pass(5 * 60_000L - 400) // the time runs out a moment later...
+        g.pass(500)
+        g.open(g.home)            // ...just as the user goes home
+        g.waitMinutes(5)
+        assertEquals(nothing, g.shown())
+    }
+
+    @Test
+    fun backMomentsAfterTheTimeRanOut_showsTimeIsUp_notTheWholePause() {
+        g.openFor(g.youtube, 5)
+        g.shown()
+        g.waitMinutes(4)
+        g.open(g.messages); g.waitMinutes(2) // it ran out here
+        g.open(g.youtube)
+        assertEquals(listOf("TIME_CHECK"), g.shown())
+    }
+
+    @Test
+    fun timeUp_withTheScreenOff_asksAfterUnlocking() {
+        g.openFor(g.youtube, 5)
+        g.shown()
+        g.waitMinutes(4)
+        g.lock(); g.waitMinutes(2)
+        assertEquals(nothing, g.shown())
+        g.unlockInto(g.youtube); g.pass(3_000)
+        assertEquals(listOf("TIME_CHECK"), g.shown())
+    }
+
+    @Test
+    fun unlocking_isNoticed_evenIfTheEngineReportsNothing() {
+        g.openFor(g.youtube, 5)
+        g.shown()
+        g.hasLog = false
+        g.lock(); g.waitMinutes(20)
+        g.screen(true)
+        GateController.onScreenChanged(screenOn = true)
+        g.pass(3_000)
+        assertEquals(listOf("OPEN"), g.shown())
+    }
+
+    // --- Leaving never pauses ---
+
+    @Test
+    fun closeOnThePause_flickerOnTheWayHome_doesNotBringItBack() {
+        for (log in listOf(true, false)) {
+            g = GateHarness().also { it.hasLog = log }
+            g.open(g.home); g.pass(5_000)
+            g.open(g.youtube)
+            assertEquals(listOf("OPEN"), g.shown())
+            g.open(g.own); g.pass(4_000)
+            GateController.noteClosed(g.youtube)
+            g.report(g.youtube); g.pass(200) // the app underneath shows for a moment
+            g.open(g.home); g.pass(400)
+            g.report(g.youtube)              // a late, stray report while it closes
+            g.pass(30_000)
+            assertEquals("log $log", nothing, g.shown())
+        }
+    }
+
+    @Test
+    fun reopeningAfterClose_pausesAgain() {
+        g.open(g.youtube); g.shown()
+        g.open(g.own); g.pass(3_000)
+        GateController.noteClosed(g.youtube)
+        g.open(g.home); g.pass(1_500)
+        g.open(g.youtube); g.pass(1_000) // reopened at once: checked twice, then paused
+        assertEquals(listOf("OPEN"), g.shown())
+    }
+
+    @Test
+    fun ignoringThePause_andGoingBackIn_pausesAgain() {
+        g.open(g.youtube); g.shown()
+        g.open(g.own); g.pass(3_000)
+        g.open(g.home); g.pass(4_000) // swiped away without choosing
+        g.open(g.youtube)
+        assertEquals(listOf("OPEN"), g.shown())
+    }
+
+    // --- Breaks and downtime ---
+
+    @Test
+    fun aBreak_coversEveryChosenApp_thenAsksOnce() {
+        GateController.startRest(10, isBreak = true)
+        g.open(g.instagram); g.waitMinutes(4)
+        g.open(g.youtube); g.waitMinutes(5)
+        assertEquals(nothing, g.shown())
+        g.waitMinutes(2)
+        assertEquals(listOf("BREAK_END"), g.shown())
+    }
+
+    @Test
+    fun downtime_ends_withItsOwnMessage() {
+        GateController.startRest(15, isBreak = false)
+        g.open(g.instagram); g.waitMinutes(16)
+        assertEquals(listOf("DOWNTIME_END"), g.shown())
+    }
+
+    // --- Nothing is forgotten ---
+
+    @Test
+    fun aRestart_keepsTheTime_andStillAsksWhenItIsUp() {
+        g.openFor(g.youtube, 30)
+        g.shown()
+        g.waitMinutes(10)
+        GateController.restartForTest(g.app)
+        g.report(g.youtube); g.waitMinutes(5)
+        g.open(g.home); g.waitMinutes(1)
+        g.open(g.youtube)
+        assertEquals(nothing, g.shown())
+        assertEquals(1, GateController.running.value.size)
+        g.waitMinutes(15)
+        assertEquals(listOf("TIME_CHECK"), g.shown())
+    }
+
+    // --- The countdown the user sees ---
+
+    @Test
+    fun theCountdown_isInTheNotifications_untilTheTimeIsUpOrEnded() {
+        shadowOf(g.app).grantPermissions(android.Manifest.permission.POST_NOTIFICATIONS)
+        g.openFor(g.youtube, 15)
+        val shade = shadowOf(g.notifications)
+        assertEquals(1, shade.allNotifications.size)
+        val extras = shade.allNotifications[0].extras
+        assertTrue(extras.getBoolean("android.showChronometer"))
+        assertTrue(extras.getBoolean("android.chronometerCountDown"))
+        assertEquals(GateController.running.value[0].until, shade.allNotifications[0].`when`)
+
+        assertTrue("the user is in YouTube, so End now takes them home", GateController.endNow(g.youtube))
+        assertEquals(0, shade.allNotifications.size)
+        assertEquals(0, GateController.running.value.size)
+
+        g.open(g.home); g.pass(5_000)
+        g.openFor(g.instagram, 5)
+        g.open(g.home); g.waitMinutes(6)
+        assertEquals(0, shade.allNotifications.size)
+        assertFalse(GateController.endNow(g.instagram))
+    }
+
+    @Test
+    fun afterEndNow_theNextOpen_isTheFullPause() {
+        g.openFor(g.youtube, 15)
+        g.shown()
+        GateController.endNow(g.youtube)
+        g.open(g.home); g.pass(5_000)
+        g.open(g.youtube)
+        assertEquals(listOf("OPEN"), g.shown())
+    }
+
+    // --- The rule itself, against thousands of random moves ---
+
+    @Test
+    fun randomDays_aPauseOnlyEverAppears_inFrontOfAChosenApp_withNoTimeRunning() {
+        for (seed in 1L..60L) {
+            val random = Random(seed)
+            g = GateHarness().also { it.engine = Engine.entries[random.nextInt(2)]; it.hasLog = random.nextInt(3) > 0 }
+            val apps = listOf(g.youtube, g.instagram, g.home, g.messages)
+            var current = g.home
+            val runs = HashMap<String, Long>() // until when each app has time, by our own count
+            repeat(150) { step ->
+                when (random.nextInt(10)) {
+                    0, 1, 2, 3 -> { current = apps[random.nextInt(4)]; g.open(current) }
+                    4, 5 -> g.report(current) // a new screen inside the same app
+                    6 -> { // a flash of the home screen
+                        g.report(g.home); g.pass(random.nextInt(600).toLong()); g.report(current)
+                    }
+                    7 -> { g.lock(); g.pass(random.nextInt(300_000).toLong()); g.unlockInto(current) }
+                    else -> g.pass(random.nextInt(240_000).toLong())
+                }
+                g.pass(random.nextInt(4_000).toLong())
+                for (intent in g.shownIntents()) {
+                    val target = intent.getStringExtra("package")!!
+                    val about = "seed $seed, step $step, $target"
+                    assertTrue(about, target == g.youtube || target == g.instagram)
+                    assertEquals("$about: the app is not in front", current, target)
+                    assertTrue("$about: time was still running", g.now() >= (runs[target] ?: 0L))
+                    // The user decides: open for a while, or close.
+                    g.open(g.own); g.pass(random.nextInt(9_000).toLong())
+                    if (random.nextBoolean()) {
+                        val minutes = listOf(5, 15, 30)[random.nextInt(3)]
+                        GateController.openFor(target, minutes)
+                        runs[target] = g.now() + minutes * 60_000L
+                        g.open(target)
+                    } else {
+                        GateController.noteClosed(target)
+                        current = g.home
+                        g.open(g.home)
+                    }
+                    g.pass(500)
+                }
             }
         }
-        return reasons
-    }
-
-    /** Opens Instagram from home, answers its pause and taps Continue (cooldown [minutes]). */
-    private fun openAndContinue(minutes: Int = 1) {
-        report(home); advance(5_000)
-        report(insta)
-        assertEquals(listOf("OPEN"), drainPauses())
-        report(app.packageName); advance(4_000)
-        GateController.startCooldown(insta, minutes)
-        report(insta)
-    }
-
-    // --- Android's activity log, on its own ---
-
-    @Test
-    fun probe_readsTheLog() {
-        val t = 100_000L
-        assertNull(ForegroundProbe.isInFront(emptyList(), insta, t))
-        assertEquals(true, ForegroundProbe.isInFront(listOf(Event(true, insta, t - 60_000)), insta, t))
-        // Left for the home screen.
-        val left = listOf(Event(true, insta, t - 60_000), Event(false, insta, t - 900), Event(true, home, t - 850))
-        assertEquals(false, ForegroundProbe.isInFront(left, insta, t))
-        // Moving between two of its own screens.
-        val inside = listOf(Event(true, insta, t - 60_000), Event(false, insta, t - 400), Event(true, insta, t - 300))
-        assertEquals(true, ForegroundProbe.isInFront(inside, insta, t))
-        // Paused a moment ago, nothing resumed yet: too early to tell.
-        val settling = listOf(Event(true, insta, t - 60_000), Event(false, insta, t - 300))
-        assertNull(ForegroundProbe.isInFront(settling, insta, t))
-        assertEquals(false, ForegroundProbe.isInFront(settling, insta, t + 2_000))
-
-        assertEquals(home, ForegroundProbe.frontApp(left))
-        assertEquals(insta, ForegroundProbe.frontApp(inside))
-        assertNull(ForegroundProbe.frontApp(settling))
-    }
-
-    // --- Detours: share sheet, photo picker, a link, a call ---
-
-    @Test
-    fun detourThroughAnotherApp_andBack_noNewPause() {
-        openAndContinue(minutes = 1)
-        advance(3 * 60_000L)                     // the cooldown is over; still scrolling
-        report(shareSheet); advance(4_000)        // shares a post...
-        report(insta)                            // ...and is back
-        advance(3_000)
-        assertEquals(emptyList<String>(), drainPauses())
-
-        report(photos); advance(20_000)           // picks a photo to post
-        report(insta)
-        advance(3_000)
-        assertEquals(emptyList<String>(), drainPauses())
     }
 
     @Test
-    fun detourThatPassesTheHomeScreen_isARealOpen() {
-        openAndContinue(minutes = 1)
-        advance(3 * 60_000L)
-        report(photos); advance(5_000)
-        report(home); advance(5_000)              // went home in between: really left
-        report(insta)
-        advance(1_000)
-        assertEquals(listOf("OPEN"), drainPauses())
-    }
-
-    @Test
-    fun longDetour_isARealOpen() {
-        openAndContinue(minutes = 1)
-        advance(3 * 60_000L)
-        report(photos); advance(GateController.DETOUR_MS + 1_000)
-        report(insta)
-        advance(1_000)
-        assertEquals(listOf("OPEN"), drainPauses())
-    }
-
-    @Test
-    fun pauseNeverAnswered_thenBackThroughAnotherApp_stillPauses() {
-        report(home); advance(5_000)
-        report(insta)
-        assertEquals(listOf("OPEN"), drainPauses())
-        report(app.packageName); advance(3_000)    // the pause is on screen...
-        report(photos); advance(5_000)              // ...the user leaves it through recents...
-        report(insta)                              // ...and comes back to Instagram
-        advance(1_000)
-        assertEquals(listOf("OPEN"), drainPauses())
-    }
-
-    // --- A stray report from a closing app ---
-
-    @Test
-    fun strayReportAsTheLastWord_noPause_andTheNextRealOpenIsNotMissed() {
-        openAndContinue(minutes = 1)
-        advance(3 * 60_000L)
-        val t = now()
-        report(home); advance(120)                  // Home...
-        report(insta)                              // ...and a stray report, with nothing after it
-        log = listOf(Event(true, insta, t - 200_000), Event(false, insta, t), Event(true, home, t + 40))
-        advance(3_000)
-        assertEquals(emptyList<String>(), drainPauses())
-
-        // Later the user really opens Instagram: it pauses (it used to be missed).
-        advance(20_000)
-        log = log!! + Event(false, home, now()) + Event(true, insta, now())
-        report(insta)
-        advance(1_000)
-        assertEquals(listOf("OPEN"), drainPauses())
-    }
-
-    @Test
-    fun strayReportDuringCooldown_noTimeCheckOverTheHomeScreen() {
-        settings.sessionLimitMinutes = 5
-        openAndContinue(minutes = 10)
-        advance(2 * 60_000L)
-        val t = now()
-        report(home); advance(120)
-        report(insta)                              // stray, during the cooldown
-        log = listOf(Event(true, insta, t - 200_000), Event(false, insta, t), Event(true, home, t + 40))
-        advance(10 * 60_000L)                      // sitting on the home screen
-        assertEquals(emptyList<String>(), drainPauses())
-    }
-
-    @Test
-    fun timeCheck_whenTheLogSaysTheUserLeft_noPause() {
-        settings.sessionLimitMinutes = 5
-        openAndContinue(minutes = 1)
-        advance(5 * 60_000L - 500)
-        // The time check is due as the user leaves; the engine has not reported it yet.
-        log = listOf(Event(true, insta, now() - 300_000), Event(false, insta, now()), Event(true, home, now() + 30))
-        advance(4_000)
-        assertEquals(emptyList<String>(), drainPauses())
-    }
-
-    @Test
-    fun timeCheck_whenLeavingIsReportedLate_noPause() {
-        settings.sessionLimitMinutes = 5
-        openAndContinue(minutes = 1)
-        advance(5 * 60_000L + 1_500)             // due, and the user pressed Home just before...
-        report(home)                             // ...but the phone only says so now
-        advance(3_000)
-        assertEquals(emptyList<String>(), drainPauses())
-    }
-
-    @Test
-    fun timeCheck_whenTheUserStays_stillShows() {
-        settings.sessionLimitMinutes = 5
-        openAndContinue(minutes = 1)
-        log = listOf(Event(true, insta, now()))
-        advance(5 * 60_000L + 3_000)
-        assertEquals(listOf("TIME_CHECK"), drainPauses())
-    }
-
-    // --- GoalGate restarted (an update, or Android stopped it) ---
-
-    @Test
-    fun afterARestart_aMenuInsideTheAppIsNotAnOpen() {
-        openAndContinue(minutes = 1)
-        advance(3 * 60_000L)
-        log = listOf(Event(true, insta, now() - 200_000))
-        GateController.restartForTest(app)
-        report(insta)                              // a dialog opens inside Instagram
-        advance(2_000)
-        assertEquals(emptyList<String>(), drainPauses())
-    }
-
-    // --- The longer wait before Continue ---
-
-    /** Room refuses the main thread; run [block] on another one and pass its failures on. */
-    private fun offMainThread(block: () -> Unit) {
-        java.util.concurrent.Executors.newSingleThreadExecutor().submit(block).get()
-    }
-
-    @Test
-    fun escalation_countsOnlyTimesTheUserWentIn() = offMainThread {
-        val database: AppDatabase = (app as GoalGateApp).database
-        val dao = database.triggerLogDao()
-        val t = 2_000_000_000_000L
-        fun row(at: Long, action: String, reason: String = TriggerLog.REASON_OPEN) =
-            TriggerLog(packageName = insta, openedAt = at, delayMs = 100, engine = "USAGE", questionId = "", action = action, reason = reason)
-        dao.insert(row(t + 1, TriggerLog.ACTION_CONTINUE))
-        dao.insert(row(t + 2, TriggerLog.ACTION_CLOSE))           // stopped: not counted
-        dao.insert(row(t + 3, TriggerLog.ACTION_NONE))            // a pause left unanswered
-        dao.insert(row(t + 4, TriggerLog.ACTION_CONTINUE, TriggerLog.REASON_TIME_CHECK))
-        assertEquals(listOf(t + 1), dao.openTimesSince(insta, t))
-        assertTrue(dao.openTimesSince(insta, t + 2).isEmpty())
-        assertFalse(dao.openTimesSince(insta, 0).contains(t + 2))
+    fun passes_areOnlyKeptWhileTheyMatter() {
+        g.openFor(g.youtube, 5)
+        assertEquals(PassKind.APP, GateController.running.value.single().kind)
+        g.waitMinutes(6)
+        assertEquals(0, GateController.running.value.size)
+        assertTrue(PauseActivity::class.java.name.isNotEmpty())
     }
 }

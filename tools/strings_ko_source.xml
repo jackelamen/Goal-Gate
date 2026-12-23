@@ -16,7 +16,7 @@
     <!-- Welcome -->
     <string name="onboarding_title">피드보다 먼저,\n내 목표.</string>
     <string name="onboarding_body_1">선택한 앱을 열면, GoalGate가 내가 적은 목표를 먼저 보여 주고 그 앱이 목표에 도움이 될지 물어요.</string>
-    <string name="onboarding_body_2">닫을지, 계속할지는 그다음에 내가 정해요. 앱을 막지 않고, 틀린 답도 없어요.</string>
+    <string name="onboarding_body_2">그다음 닫을지, 정한 시간만큼 열지는 내가 정해요. 앱을 막지 않고, 틀린 답도 없어요.</string>
     <string name="onboarding_body_3">계정도 인터넷 연결도 필요 없어요. 목표와 답은 이 휴대폰에만 저장돼요.</string>
     <string name="onboarding_next">시작하기</string>
 
@@ -31,7 +31,7 @@
     <string name="ob_usage_title">사용 정보 접근을 허용해 주세요</string>
     <string name="ob_usage_body">GoalGate는 앱 이름만 확인하고, 화면 내용은 읽지 않아요.</string>
     <string name="ob_notifications_title">알림을 허용해 주세요</string>
-    <string name="ob_notifications_body">GoalGate가 실행되는 동안 소리 없는 알림이 하나 표시돼요.</string>
+    <string name="ob_notifications_body">앱에서 남은 시간을 볼 수 있고, GoalGate가 실행되는 동안 소리 없는 알림이 하나 표시돼요.</string>
     <string name="ob_battery_title">GoalGate가 계속 실행되도록 해 주세요</string>
     <string name="ob_battery_body">그렇지 않으면 Android가 배터리를 아끼려고 GoalGate를 멈춰서 잠깐 멈춤 화면이 나오지 않을 수 있어요.</string>
     <string name="ob_goals_title">목표를 적어 주세요</string>
@@ -54,13 +54,8 @@
     <string name="apps_all">전체 앱</string>
 
     <!-- The pause. %1$s is the app name, e.g. "Instagram". -->
-    <string name="question_header">%1$s 열기 전 잠깐</string>
-    <string name="question_header_time">%2$s 사용 %1$d분째</string>
-    <string name="question_header_repeat">%1$s · 최근 1시간 %2$d번째 실행</string>
     <string name="pause_goals_title">지금 어떤 목표를 향하고 있나요?</string>
     <string name="pause_no_goal">지금은 없음</string>
-    <string name="pause_hint_goals">지금 향하고 있는 목표를 누르세요.</string>
-    <string name="pause_hint_question">답한 다음 어디로 갈지 정하세요.</string>
     <string name="pause_your_goal">내 목표</string>
     <string name="pause_question">%1$s 열기, 이 목표에 도움이 되나요?</string>
     <string name="pause_question_no_goal">%1$s, 무엇 때문에 여나요?</string>
@@ -81,37 +76,54 @@
     <string name="response_maybe_direct">잘 모르겠다면, 닫아도 잃을 건 없어요.</string>
     <string name="response_no_gentle">솔직하게 답해 줘서 고마워요. 그래도 갈 수 있고, 여기서 멈출 수도 있어요.</string>
     <string name="response_no_direct">도움이 안 된다고 답했어요. 닫기는 한 번만 누르면 돼요.</string>
-    <string name="question_continue">%1$s 열기</string>
-    <string name="question_continue_wait">%1$s 열기 (%2$d초)</string>
-    <string name="question_close">닫기</string>
+    <string name="question_close">%1$s 닫기</string>
+    <string name="pause_open_for">아니면 이만큼만 열기</string>
+    <string name="pause_open_wait">%1$d초 뒤에 열 수 있어요</string>
+    <string name="pause_more_time">아니면 조금만 더</string>
+    <string name="minutes_short">%1$d분</string>
+    <plurals name="pause_opened_times">
+        <item quantity="other">최근 1시간 동안 %1$d번 열었어요</item>
+    </plurals>
+    <plurals name="time_up_title">
+        <item quantity="other">%2$s, 정한 %1$d분이 끝났어요.</item>
+    </plurals>
+    <string name="time_up_question">여기서 멈추기 좋은 때인가요?</string>
 
     <!-- Downtime and next steps on the pause -->
     <string name="pause_downtime">지금은 쉬는 시간이에요</string>
     <string name="pause_downtime_hours">쉬는 시간대</string>
-    <string name="pause_break">짧은 휴식 · 오늘 %1$d번 남음</string>
-    <string name="pause_break_none">오늘은 짧은 휴식을 다 썼어요 · 내일 다시</string>
+    <string name="pause_break_none">다 썼어요, 내일 다시</string>
     <string name="pause_break_label">짧은 휴식</string>
+    <plurals name="pause_breaks_left">
+        <item quantity="other">오늘 %1$d번 남음</item>
+    </plurals>
+    <string name="rest_note">끝날 때까지 선택한 모든 앱에서 GoalGate가 조용히 있을게요. 길이를 누르면 바로 시작해요.</string>
+    <plurals name="break_left_after">
+        <item quantity="other">이번 휴식 뒤에 오늘 남는 휴식은 %1$d번이에요.</item>
+    </plurals>
     <string name="break_how_long">얼마나 쉬어 갈까요?</string>
-    <string name="break_note">%1$d분 동안 선택한 모든 앱에서 GoalGate가 조용히 있을게요. 이번 휴식 뒤에 오늘 남는 휴식은 %2$d번이에요.</string>
-    <string name="break_end_header">짧은 휴식 · %1$s</string>
     <plurals name="break_end_title">
         <item quantity="other">짧은 휴식 %1$d분이 끝났어요.</item>
     </plurals>
-    <string name="pause_hint_downtime">얼마나 쉴지 고른 다음 어디로 갈지 정하세요.</string>
     <string name="downtime_how_long">얼마나 쉴까요?</string>
-    <string name="downtime_note">%1$d분 동안 선택한 모든 앱에서 GoalGate가 조용히 있을게요.</string>
-    <string name="downtime_end_header">쉬는 시간 · %1$s</string>
     <plurals name="downtime_end_title">
         <item quantity="other">쉬는 시간 %1$d분이 끝났어요.</item>
     </plurals>
-    <string name="downtime_end_question">계속할까요, 여기서 멈출까요?</string>
-    <string name="downtime_end_keep_going">%1$s 계속 보기</string>
     <string name="pause_next_step">다음 단계: %1$s</string>
 
     <!-- Goals tab -->
     <string name="goals_title">목표</string>
     <string name="goals_subtitle">선택한 앱을 열 때마다 이 목표가 먼저 보여요.</string>
     <string name="goals_empty">아직 목표가 없어요. 하나 적으면 선택한 앱을 열기 전에 보여요.</string>
+    <plurals name="status_on">
+        <item quantity="other">켜짐, 앱 %1$d개를 지켜보는 중</item>
+    </plurals>
+    <string name="status_no_apps">아직 고른 앱이 없어요</string>
+    <string name="status_no_apps_body">열기 전에 잠깐 멈출 앱을 골라 주세요.</string>
+    <string name="status_no_apps_action">앱 고르기</string>
+    <string name="status_broken">GoalGate가 작동하지 않아요</string>
+    <string name="status_broken_body">꺼진 권한이 있어서 잠깐 멈춤 화면이 나올 수 없어요.</string>
+    <string name="status_broken_action">해결하기</string>
     <string name="goals_add">목표 추가</string>
     <plurals name="goals_limit">
         <item quantity="other">목표는 한 번에 %1$d개까지 둘 수 있어요. 새로 추가하려면 하나를 달성으로 표시하거나 삭제하세요.</item>
@@ -171,13 +183,16 @@
     <string name="week_mostly_afternoon">대부분 오후였어요.</string>
     <string name="week_mostly_evening">대부분 저녁이었어요.</string>
     <string name="week_mostly_night">대부분 밤이었어요.</string>
-    <string name="reflections_pauses">잠깐 멈춤</string>
     <string name="reflections_closes">닫기를 고른 횟수</string>
-    <string name="reflections_continues">계속 연 횟수</string>
+    <string name="reflections_continues">앱을 연 횟수</string>
+    <string name="reflections_time_given">앱에 쓰기로 한 시간</string>
+    <string name="reflections_hours_minutes">%1$d시간 %2$d분</string>
+    <string name="reflections_chart_title">날짜별</string>
+    <string name="reflections_closed">닫음</string>
+    <string name="reflections_opened">열었음</string>
+    <string name="reflections_day_description">%1$s: 닫음 %2$d번, 열었음 %3$d번</string>
     <string name="reflections_downtime">고른 쉬는 시간</string>
-    <string name="reflections_downtime_minutes">모두 %1$d시간 %2$d분</string>
     <string name="reflections_breaks">가진 짧은 휴식</string>
-    <string name="reflections_break_minutes">모두 %1$d분</string>
     <string name="reflections_by_goal">고른 목표</string>
     <string name="reflections_no_goal">지금은 없음</string>
     <string name="reflections_removed_goal">삭제한 목표</string>
@@ -191,6 +206,17 @@
 
     <!-- Settings -->
     <string name="settings_title">설정</string>
+    <string name="settings_group_schedule">일정</string>
+    <string name="settings_group_app">GoalGate</string>
+    <string name="settings_pause">잠깐 멈춤 화면</string>
+    <string name="settings_appearance">테마와 언어</string>
+    <string name="settings_detection">권한과 감지</string>
+    <string name="settings_ok">정상</string>
+    <string name="settings_needs_fix">확인 필요</string>
+    <string name="settings_not_set">설정 안 함</string>
+    <string name="settings_choose_country">국가 고르기</string>
+    <string name="settings_slow">반복해서 열 때 천천히</string>
+    <string name="settings_slow_hint">1시간 안에 같은 앱을 3번째 열 때부터 5초(5번째부터는 10초) 뒤에 열 수 있어요. 닫기는 언제나 바로 돼요.</string>
     <string name="settings_theme">테마</string>
     <string name="appearance_system">시스템</string>
     <string name="theme_light">라이트</string>
@@ -207,44 +233,33 @@
     <string name="explanations_english">영어</string>
     <string name="explanations_with_korean">영어 + 한국어</string>
     <string name="settings_days_off">GoalGate 끄는 날</string>
-    <string name="settings_days_off_hint">이 날에는 GoalGate가 아무것도 하지 않아요. 잠깐 멈춤 화면도, 사용 시간 알림도 없어요.</string>
+    <string name="settings_days_off_hint">이 날에는 GoalGate가 아무것도 하지 않아요.</string>
     <string name="days_off_weekends">주말에는 끄기</string>
     <string name="days_off_holidays">공휴일에는 끄기</string>
-    <string name="days_off_holidays_need_country">이 기능을 쓰려면 쉬는 시간 &gt; 공휴일 기준 국가에서 국가를 고르세요.</string>
+    <string name="days_off_holidays_need_country">공휴일을 쓰려면 먼저 국가를 골라야 해요.</string>
     <string name="day_off_title">오늘은 GoalGate가 꺼져 있어요</string>
     <string name="day_off_weekend">주말은 쉬는 날로 정해 두어서 잠깐 멈춤 화면이 나오지 않아요. 설정 &gt; GoalGate 끄는 날에서 바꿀 수 있어요.</string>
     <string name="day_off_holiday">공휴일은 쉬는 날로 정해 두어서 잠깐 멈춤 화면이 나오지 않아요. 설정 &gt; GoalGate 끄는 날에서 바꿀 수 있어요.</string>
     <string name="settings_workday">근무 시간</string>
-    <string name="settings_workday_hint">\'근무 시간\' 목표는 이 요일, 이 시간에만 보여요. 아래에서 국가를 고르면 공휴일은 쉬는 날로 쳐요.</string>
+    <string name="settings_workday_hint">\'근무 시간\' 목표는 이 요일, 이 시간에만 보여요. 설정 &gt; 공휴일에서 국가를 고르면 공휴일은 쉬는 날로 쳐요.</string>
     <string name="settings_downtime">쉬는 시간</string>
     <string name="settings_downtime_hint">\'지금은 쉬는 시간이에요\'는 이 시간대와, 켜 둔 경우 주말·공휴일에만 나와요. 그 밖의 시간에는 하루 3번, 최대 30분의 짧은 휴식을 쓸 수 있어요.</string>
     <string name="settings_downtime_add">쉬는 시간대 추가</string>
     <string name="settings_downtime_weekends">주말</string>
     <string name="settings_downtime_holidays">공휴일</string>
-    <string name="settings_holidays">공휴일 기준 국가</string>
+    <string name="settings_holidays">공휴일</string>
     <string name="settings_holidays_none">사용 안 함</string>
-    <string name="settings_holidays_hint">%1$d~%2$d년 국가 공휴일이 앱에 들어 있어서 아무것도 내려받지 않아요.</string>
+    <string name="settings_holidays_hint">끄는 날, 근무 시간, 쉬는 시간에 쓰여요. %1$d~%2$d년 국가 공휴일이 앱에 들어 있어서 아무것도 내려받지 않아요.</string>
     <string name="settings_time_to">~</string>
-    <string name="settings_cooldown">재알림 대기 시간</string>
-    <string name="settings_cooldown_hint">앱 열기를 선택하면 이 시간 동안 같은 앱에서는 다시 묻지 않아요.</string>
-    <string name="cooldown_minutes">%1$d분</string>
-    <string name="settings_time_check">사용 시간 알림</string>
-    <string name="time_check_off">사용 안 함</string>
-    <string name="settings_time_check_hint">앱 열기를 선택한 뒤 이 시간 동안 계속 사용하면 한 번 더 멈춰요. 1분 미만으로 잠깐 나갔다 오면 시간이 이어서 계산돼요.</string>
-    <string name="settings_engine">감지 방식</string>
-    <string name="engine_usage_title">방식 A: 사용 정보 접근</string>
-    <string name="engine_usage_description">1초에 약 세 번 실행 중인 앱을 확인해요. 상단바에 알림이 항상 표시돼요.</string>
-    <string name="engine_accessibility_title">방식 B: 접근성</string>
-    <string name="engine_accessibility_description">앱이 열리는 순간 Android가 바로 알려 줘서 보통 더 빨라요. 앱 이름만 읽어요.</string>
-    <string name="settings_permissions">이 방식에 필요한 권한</string>
-    <string name="settings_help">도움말</string>
+    <string name="settings_engine">앱을 알아차리는 방법</string>
+    <string name="engine_usage_title">사용 정보 접근</string>
+    <string name="engine_usage_description">추천. 모든 휴대폰에서 작동하고, 조용한 알림이 하나 표시돼요.</string>
+    <string name="engine_accessibility_title">접근성</string>
+    <string name="engine_accessibility_description">앱이 열리는 순간 Android가 알려 줘서 조금 더 빠를 수 있어요.</string>
+    <string name="settings_permissions">권한</string>
     <string name="manual_open">사용 설명서</string>
-    <string name="manual_open_desc">GoalGate 사용법, 모든 설정, 문제 해결 방법</string>
     <string name="legal_title">앱 정보 및 법적 고지</string>
-    <string name="legal_desc">개인정보처리방침, 오픈소스 라이선스, 상표</string>
-    <string name="settings_data">데이터</string>
     <string name="reset_title">GoalGate 초기화</string>
-    <string name="reset_desc">목표, 기록, 설정을 모두 삭제하고 처음 설정부터 다시 시작해요.</string>
     <string name="reset_confirm_title">GoalGate를 초기화할까요?</string>
     <string name="reset_confirm_body">목표, 선택한 앱, 답한 기록, 돌아보기, 설정이 모두 삭제되고 처음 설정부터 다시 시작해요. 삭제한 내용은 되돌릴 수 없어요. Android 설정에서 허용한 권한은 그대로 유지돼요.</string>
     <string name="reset_confirm">초기화</string>
@@ -260,13 +275,13 @@
     <!-- Privacy policy -->
     <string name="privacy_title">개인정보처리방침</string>
     <string name="privacy_effective">시행일: %1$s</string>
-    <string name="privacy_date">2026년 11월 16일</string>
+    <string name="privacy_date">2026년 12월 23일</string>
     <string name="privacy_summary_t">요약</string>
     <string name="privacy_summary">GoalGate는 개인정보를 수집하거나 외부로 전송하거나 제3자에게 제공하지 않습니다. 기록되는 모든 정보는 사용자의 휴대폰에만 저장됩니다.</string>
     <string name="privacy_stored_t">휴대폰에 저장되는 정보</string>
-    <string name="privacy_stored">입력한 그대로의 목표, 선택 입력한 이유와 단계, 목표의 적용 시간, 단계를 완료로 표시하거나 목표를 달성으로 표시한 날짜, 사용자가 선택한 앱, 그리고 잠깐 멈춤 화면이 표시될 때마다의 앱 이름·시간·화면이 표시되기까지 걸린 시간·고른 목표(또는 없음)·답(네, 글쎄요, 아니요, 또는 쉬는 시간이나 짧은 휴식과 그 길이)·표시된 문장·\'닫기\' 또는 \'열기\' 선택, 근무 시간과 쉬는 시간대를 포함한 설정이 저장됩니다. 이 정보는 다른 앱이 읽을 수 없는 GoalGate 전용 저장 공간에 보관됩니다.</string>
+    <string name="privacy_stored">입력한 그대로의 목표, 선택 입력한 이유와 단계, 목표의 적용 시간, 단계를 완료로 표시하거나 목표를 달성으로 표시한 날짜, 사용자가 선택한 앱, 그리고 잠깐 멈춤 화면이 표시될 때마다의 앱 이름·시간·화면이 표시되기까지 걸린 시간·고른 목표(또는 없음)·답(네, 글쎄요, 아니요, 또는 쉬는 시간이나 짧은 휴식과 그 길이)·표시된 문장·앱을 닫았는지 열었는지와 정한 시간, 지금 진행 중인 시간, 근무 시간과 쉬는 시간대를 포함한 설정이 저장됩니다. 이 정보는 다른 앱이 읽을 수 없는 GoalGate 전용 저장 공간에 보관됩니다.</string>
     <string name="privacy_read_t">GoalGate가 확인하는 정보</string>
-    <string name="privacy_read">선택한 앱이 열리는 순간을 알기 위해 Android의 사용 정보 접근 또는 접근성 서비스(설정에서 선택)를 통해 화면 맨 앞에 있는 앱의 이름만 확인합니다. 화면 내용, 다른 앱에서 입력하는 내용, 메시지, 비밀번호는 읽지 않습니다.</string>
+    <string name="privacy_read">선택한 앱이 열리는 순간을 알기 위해 Android의 사용 정보 접근 또는 접근성 서비스(설정에서 선택)를 통해 화면 맨 앞에 있는 앱의 이름만 확인합니다(접근성 서비스에서는 팝업과 구분하기 위해 열린 창의 기술적 이름도 확인합니다). 화면 내용, 다른 앱에서 입력하는 내용, 메시지, 비밀번호는 읽지 않습니다.</string>
     <string name="privacy_sent_t">외부로 전송되는 정보</string>
     <string name="privacy_sent">없습니다. GoalGate는 인터넷 권한, 계정, 광고, 분석 도구, 제3자 서비스를 사용하지 않습니다. Android 백업도 사용하지 않으므로 데이터가 클라우드에 복사되지 않습니다.</string>
     <string name="privacy_delete_t">데이터 삭제</string>
@@ -282,7 +297,7 @@
     <string name="manual_title">사용 설명서</string>
     <string name="manual_back">뒤로</string>
     <string name="manual_how_t">GoalGate 사용법</string>
-    <string name="manual_how">선택한 앱을 열면 GoalGate가 먼저 내 목표를 보여 줘요. 지금 향하는 목표를 누르고, 앱에 대한 질문 하나에 답한 다음, \'닫기\'를 누르면 홈 화면으로, \'열기\'를 누르면 앱으로 가요. GoalGate는 앱을 막지 않아요.</string>
+    <string name="manual_how">선택한 앱을 열면 GoalGate가 먼저 내 목표를 보여 줘요. 지금 향하는 목표를 누르고 질문 하나에 답하세요. 그런 다음 앱을 닫거나, 정한 시간만큼 열면 돼요. GoalGate는 앱을 막지 않아요.</string>
     <string name="manual_goals_t">내 목표</string>
     <string name="manual_goals">목표 탭에서 목표를 최대 다섯 개까지 적을 수 있어요. 각 목표는 60자까지, 이유는 한 줄로 선택해서 적어요. GoalGate는 적은 그대로 보여 줘요. \'근무 시간\'으로 표시한 목표는 근무 시간(설정 &gt; 근무 시간)에만 보여요. 목표마다 단계를 순서대로 적을 수 있고, 아직 끝내지 않은 첫 단계가 목표와 함께 보여요. 단계는 목표 탭에서 완료로 표시해요. 화살표로 순서를 바꾸고, \'수정\'으로 고치거나 삭제하고, 이루면 \'달성\'을 누르세요.</string>
     <string name="manual_apps_t">앱 선택</string>
@@ -290,33 +305,31 @@
     <string name="manual_pause_t">잠깐 멈춤 화면</string>
     <string name="manual_pause">먼저 지금 향하는 목표나 \'지금은 없음\'을 누르세요. 그러면 고른 목표와 앱 이름이 나오고, 질문 하나가 나와요. 이 앱을 열면 이 목표에 도움이 되나요? \'지금은 없음\'을 누르면 질문이 \'무엇 때문에 여나요?\'로 바뀌고, 할 일이 있는지, 잘 모르겠는지, 습관·심심함·회피인지 고르게 돼요.</string>
     <string name="manual_answers_t">네, 글쎄요, 아니요</string>
-    <string name="manual_answers">틀린 답은 없고, \'아니요\'를 골라도 앱을 막지 않아요. 답하면 그 답에 맞는 짧은 문장이 나와요. 설정 &gt; 말투에서 \'부드럽게\' 또는 \'직설적으로\'를 고를 수 있어요.</string>
+    <string name="manual_answers">틀린 답은 없고, \'아니요\'를 골라도 앱을 막지 않아요. 답하면 그 답에 맞는 짧은 문장이 나와요. 설정 &gt; 잠깐 멈춤 화면에서 말투를 \'부드럽게\' 또는 \'직설적으로\'로 고를 수 있어요.</string>
     <string name="manual_daysoff_t">GoalGate 끄는 날</string>
-    <string name="manual_daysoff">설정 &gt; GoalGate 끄는 날에서 주말과 공휴일에 GoalGate를 끌 수 있어요. 그 날에는 잠깐 멈춤 화면도 사용 시간 알림도 나오지 않고, 목표 탭에 오늘은 GoalGate가 꺼져 있다고 알려 줘요. 쉬는 시간과는 달라요. 쉬는 시간에는 여전히 잠깐 멈추지만 쉬는 선택지를 먼저 보여 줘요. 공휴일을 쓰려면 설정 &gt; 쉬는 시간에서 국가를 골라야 해요.</string>
+    <string name="manual_daysoff">설정 &gt; GoalGate 끄는 날에서 주말과 공휴일에 GoalGate를 끌 수 있어요. 그 날에는 잠깐 멈춤 화면이 나오지 않고, 목표 탭에 오늘은 GoalGate가 꺼져 있다고 알려 줘요. 쉬는 시간과는 달라요. 쉬는 시간에는 여전히 잠깐 멈추지만 쉬는 선택지를 먼저 보여 줘요. 공휴일을 쓰려면 설정 &gt; 공휴일에서 국가를 고르세요.</string>
     <string name="manual_downtime_t">쉬는 시간</string>
-    <string name="manual_downtime">\'지금은 쉬는 시간이에요\'는 설정 &gt; 쉬는 시간에서 정한 시간대(그리고 켜 둔 경우 주말과 공휴일)에만 잠깐 멈춤 화면에 나와요. 누른 다음 15분, 30분, 60분 중 하나를 고르세요. \'열기\'를 누르면 기다림 없이 앱이 열리고, 그 시간 동안 선택한 모든 앱에서 GoalGate가 조용히 있어요. 시간이 끝났을 때 아직 앱을 쓰고 있으면 계속할지 한 번 물어요. 그 시간대가 아니면 이 선택지는 보이지 않아요.</string>
+    <string name="manual_downtime">\'지금은 쉬는 시간이에요\'는 설정 &gt; 쉬는 시간에서 정한 시간대(그리고 켜 둔 경우 주말과 공휴일)에만 잠깐 멈춤 화면에 나와요. 누른 다음 15분, 30분, 60분 중 하나를 고르세요. 그 시간 동안 선택한 모든 앱에서 GoalGate가 조용히 있어요. 시간이 끝났을 때 아직 선택한 앱을 쓰고 있으면 여기서 멈출지 한 번 물어요.</string>
     <string name="manual_breaks_t">짧은 휴식</string>
-    <string name="manual_breaks">쉬는 시간이 아닌 때에는 잠깐 멈춤 화면에 \'짧은 휴식\'이 나와요. 하루에 3번, 한 번에 10분, 20분, 30분 중 하나를 쓸 수 있어요. 쉬는 시간과 똑같이 작동해요. \'열기\'를 누르면 기다림 없이 앱이 열리고, 휴식이 끝날 때까지 선택한 모든 앱에서 GoalGate가 조용히 있다가 끝나면 계속할지 한 번 물어요. 휴식은 \'열기\'를 눌러 시작했을 때만 세요. 고른 뒤 \'닫기\'를 누르면 쓴 것으로 치지 않아요. 3번을 다 쓰면 그 항목이 회색으로 바뀌고 다음 날까지 더 쓸 수 없어요.</string>
+    <string name="manual_breaks">쉬는 시간이 아닌 때에는 잠깐 멈춤 화면에 \'짧은 휴식\'이 나와요. 하루에 3번, 한 번에 10분, 20분, 30분 중 하나를 쓸 수 있고, 선택한 모든 앱에 적용돼요. 길이를 누르면 한 번 쓴 것으로 쳐요. 3번을 다 쓰면 다음 날까지 그 항목이 회색으로 바뀌어요.</string>
     <string name="manual_close_t">닫기와 열기</string>
-    <string name="manual_close">\'닫기\'는 홈 화면으로 이동해요. \'열기\'는 앱을 열어요. 1시간 안에 같은 앱에 3번째 들어가려고 하면 \'열기\' 버튼이 5초 뒤에 활성화되고, 5번째부터는 10초 뒤에 활성화돼요. \'열기\'를 누른 횟수만 세기 때문에, \'닫기\'를 눌러도 다음 기다림은 길어지지 않아요. \'닫기\'는 언제나 바로 누를 수 있어요.</string>
-    <string name="manual_cooldown_t">재알림 대기 시간</string>
-    <string name="manual_cooldown">앱 열기를 선택하면 1분, 5분 또는 15분 동안 같은 앱에서는 다시 묻지 않아요. 설정 &gt; 재알림 대기 시간에서 바꿀 수 있어요. 공유 화면, 사진 선택, 링크, 전화처럼 잠깐 다른 앱에 다녀와서 1분 안에 바로 돌아오는 것도 다시 연 것으로 치지 않아요. 홈 화면을 거치면 다시 연 것으로 쳐요.</string>
-    <string name="manual_timecheck_t">사용 시간 알림</string>
-    <string name="manual_timecheck">선택 기능이에요. 앱 열기를 선택한 뒤 5분, 15분 또는 30분 동안 계속 사용하면 한 번 더 멈춰요. 1분 미만으로 잠깐 나갔다 오면 시간이 이어서 계산돼요. 설정 &gt; 사용 시간 알림에서 켤 수 있어요.</string>
+    <string name="manual_close">닫기는 모든 단계에 있고, 누르면 홈 화면으로 가요. 답한 다음 5분, 15분, 30분, 60분 중 하나를 누르면 그 시간만큼 앱이 열려요. 조금 더 천천히 열고 싶다면 설정 &gt; 잠깐 멈춤 화면 &gt; 반복해서 열 때 천천히를 켜세요. 1시간 안에 같은 앱을 3번째 열 때부터 5초, 5번째부터는 10초를 기다려요.</string>
+    <string name="manual_timecheck_t">잠깐 멈춤 화면이 나오는 때</string>
+    <string name="manual_timecheck">규칙은 하나예요. 선택한 앱을 열었는데 그 앱에 정해 둔 시간이 없을 때 화면이 나와요. 앱을 열 때 5분, 15분, 30분, 60분 중 하나를 골라요. 그 시간이 끝날 때까지는 다른 영상으로 넘어가거나, 다른 앱에 다녀오거나, 휴대폰을 잠가도 방해하지 않아요. 시간은 시계대로 계속 흘러요. 남은 시간은 알림과 목표 탭에서 볼 수 있고, 두 곳 모두에서 일찍 끝낼 수 있어요. 시간이 끝났을 때 아직 앱을 쓰고 있으면 여기서 멈출지 한 번 물어요. 이미 나갔다면 아무 일도 없어요.</string>
     <string name="manual_reflections_t">돌아보기</string>
-    <string name="manual_reflections">돌아보기 탭에서는 최근 7일 동안 \'네\', \'글쎄요\', \'아니요\'를 몇 번 골랐는지, 어떤 목표를 골랐는지, \'닫기\'를 몇 번 골랐는지, 앱별로 어땠는지를 보여 줘요. 한 문장으로 한 주를 정리해 줘요. 점수나 연속 기록은 없어요.</string>
+    <string name="manual_reflections">돌아보기 탭에서는 최근 7일 동안 날마다 앱을 몇 번 닫고 열었는지, 어떻게 답했는지, 어떤 목표를 골랐는지, 앱마다 얼마의 시간을 쓰기로 했는지 보여 줘요. 점수나 연속 기록은 없어요.</string>
     <string name="manual_widget_t">홈 화면 위젯</string>
     <string name="manual_widget">홈 화면의 빈 곳을 길게 누르고 \'위젯\'을 누른 다음 GoalGate를 고르세요. 오늘의 목표를 보여 줘요. 오늘 가장 최근에 고른 목표, 없으면 첫 번째 목표예요. \'확인하기\'를 누르면 목표 탭이 열려요.</string>
-    <string name="manual_engines_t">감지 방식</string>
-    <string name="manual_engines">방식 A(사용 정보 접근)는 모든 휴대폰에서 작동하며 소리 없는 알림이 항상 표시돼요. 방식 B(접근성)는 보통 더 빨라요. 설정 &gt; 감지 방식에서 바꿀 수 있고, 방식마다 필요한 권한은 그 아래에 표시돼요.</string>
+    <string name="manual_engines_t">앱을 알아차리는 방법</string>
+    <string name="manual_engines">사용 정보 접근은 모든 휴대폰에서 작동하며 소리 없는 알림이 항상 표시돼요. 접근성은 조금 더 빠를 수 있어요. 설정 &gt; 권한과 감지에서 바꿀 수 있고, 각각 필요한 권한도 거기에 표시돼요.</string>
     <string name="manual_trouble_t">잠깐 멈춤 화면이 나오지 않을 때</string>
-    <string name="manual_trouble">1. 설정에서 \'이 방식에 필요한 권한\' 항목이 모두 \'완료\'인지 확인하세요.\n2. 삼성 휴대폰은 설정 &gt; 배터리 &gt; 백그라운드 사용 제한 &gt; 절전 예외 앱에 GoalGate를 추가하세요.\n3. 방식 B 스위치가 비활성화되어 있으면, 설정의 접근성 권한 아래에 있는 안내를 따라 주세요.</string>
+    <string name="manual_trouble">1. 설정 &gt; 권한과 감지에서 모든 권한이 완료로 표시되는지 확인하세요.\n2. 삼성 휴대폰은 설정 &gt; 배터리 &gt; 백그라운드 사용 제한 &gt; 절전 예외 앱에 GoalGate를 추가하세요.\n3. 접근성 스위치가 비활성화되어 있으면, 그 권한 아래에 있는 안내를 따라 주세요.</string>
     <string name="manual_reset_t">처음부터 다시 시작</string>
     <string name="manual_reset">설정 &gt; GoalGate 초기화를 누르면 목표, 기록, 설정이 모두 삭제되고 처음 설정부터 다시 시작해요. 허용한 권한은 그대로 유지되어 해당 단계는 건너뛰어요.</string>
     <string name="manual_privacy_t">개인정보</string>
     <string name="manual_privacy">GoalGate는 계정도 인터넷 연결도 사용하지 않아요. 목표, 답, 돌아보기 기록은 이 휴대폰에만 남아요. 앱을 삭제하면 모두 삭제돼요.</string>
     <string name="manual_language_t">언어</string>
-    <string name="manual_language">GoalGate는 영어와 한국어로 표시돼요. 설정 &gt; 언어에서 GoalGate만 쓸 언어를 고르거나, \'시스템\'을 골라 휴대폰 언어를 따라갈 수 있어요. 설정 &gt; 테마도 라이트와 다크에 대해 똑같이 작동해요.</string>
+    <string name="manual_language">GoalGate는 영어와 한국어로 표시돼요. 설정 &gt; 테마와 언어에서 GoalGate만 쓸 언어를 고르거나, \'시스템\'을 골라 휴대폰 언어를 따라갈 수 있어요. 라이트와 다크도 똑같이 작동해요.</string>
 
     <!-- Permissions -->
     <string name="perm_allow">허용</string>
@@ -326,9 +339,9 @@
     <string name="perm_overlay_title">다른 앱 위에 표시</string>
     <string name="perm_overlay_reason">연 앱 위에 잠깐 멈춤 화면을 띄우기 위해 필요해요.</string>
     <string name="perm_notifications_title">알림</string>
-    <string name="perm_notifications_reason">GoalGate가 작동하는 동안 조용한 알림 하나를 표시해요.</string>
+    <string name="perm_notifications_reason">앱에서 남은 시간을 보여 줘요.</string>
     <string name="perm_accessibility_title">접근성 서비스</string>
-    <string name="perm_accessibility_reason">화면 맨 앞에 있는 앱의 이름만 GoalGate에 알려 줘요. 그 밖의 내용은 읽지 않아요.</string>
+    <string name="perm_accessibility_reason">화면 맨 앞에 있는 앱이 무엇인지 GoalGate에 알려 줘요. 화면 내용은 볼 수 없어요.</string>
     <string name="restricted_title">스위치가 비활성화되어 있나요?</string>
     <string name="restricted_body">Play 스토어가 아닌 곳에서 설치한 앱은, 따로 허용하기 전까지 Android가 접근성 사용을 막아요.</string>
     <string name="restricted_step_1">먼저 GoalGate를 한 번 켜 보세요. Android가 \"제한된 설정\" 메시지를 보여 줘요.</string>
@@ -343,7 +356,7 @@
     <string name="disclosure_why_title">GoalGate가 이 권한을 요청하는 이유</string>
     <string name="disclosure_why_body">GoalGate는 선택한 앱을 여는 순간을 알아차려 목표와 잠깐 멈춤 화면을 보여 주기 위해서만 Android 접근성 API를 사용해요.</string>
     <string name="disclosure_what_title">읽는 정보</string>
-    <string name="disclosure_what_body">화면 맨 앞에 있는 앱의 이름만 읽어요. 예: \"Instagram\"</string>
+    <string name="disclosure_what_body">화면 맨 앞에 있는 앱의 이름(예: \"Instagram\")과, 팝업과 구분하기 위해 열린 창의 기술적 이름만 읽어요.</string>
     <string name="disclosure_not_title">절대 읽지 않는 정보</string>
     <string name="disclosure_not_body">메시지, 비밀번호, 입력하는 내용 등 화면에 보이는 내용은 절대 읽지 않아요. 이 서비스는 화면 내용에 접근할 수 없도록 만들어졌어요.</string>
     <string name="disclosure_where_title">데이터가 저장되는 곳</string>
@@ -351,7 +364,7 @@
     <string name="disclosure_agree">동의하고 설정으로 이동</string>
     <string name="disclosure_decline">나중에</string>
     <string name="accessibility_service_label">GoalGate</string>
-    <string name="accessibility_service_description">GoalGate는 선택한 앱을 열 때 목표를 보여 주기 위해, 화면 맨 앞에 있는 앱이 무엇인지만 이 서비스로 확인해요. 화면의 내용은 읽지 않고, 어떤 데이터도 휴대폰 밖으로 나가지 않아요.</string>
+    <string name="accessibility_service_description">GoalGate는 선택한 앱을 열 때 목표를 보여 주기 위해, 화면 맨 앞에 있는 앱이 무엇인지만 이 서비스로 확인해요. 화면의 내용은 읽을 수 없고, 어떤 데이터도 휴대폰 밖으로 나가지 않아요.</string>
 
     <!-- App picker -->
     <string name="apps_title">내 앱</string>
@@ -372,6 +385,15 @@
     <string name="notification_channel_name">앱 감지</string>
     <string name="notification_title">GoalGate 실행 중</string>
     <string name="notification_text">선택한 앱의 실행을 감지하고 있어요.</string>
+    <string name="pass_channel">남은 시간</string>
+    <string name="pass_break">짧은 휴식</string>
+    <string name="pass_downtime">쉬는 시간</string>
+    <string name="pass_notification_title">%1$s, %2$s까지</string>
+    <string name="pass_notification_text">그때까지 방해하지 않을게요.</string>
+    <string name="pass_end_now">지금 끝내기</string>
+    <string name="pass_until">%1$s까지</string>
+    <string name="pass_until_all">선택한 모든 앱, %1$s까지</string>
+    <string name="pass_left_description">%1$d분 남음</string>
 
     <!-- Hidden debug screen -->
     <string name="debug_title">디버그</string>
@@ -383,7 +405,6 @@
     <string name="debug_no_data">데이터 없음</string>
     <string name="debug_clear">기록 지우기</string>
     <string name="debug_back">설정으로 돌아가기</string>
-    <string name="debug_time_checks">사용 시간 알림: %1$d회 (위 지연 시간에는 포함되지 않음)</string>
     <string name="debug_log">실행 기록</string>
     <string name="debug_no_answer">미응답</string>
 </resources>

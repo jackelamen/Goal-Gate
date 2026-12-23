@@ -46,6 +46,9 @@ class SwitchGuard {
     }
 
     companion object {
+        /** An app that shows up this soon after the home screen was not opened with a tap: nobody is that fast. */
+        const val TOO_FAST_TO_TAP_MS = 600L
+
         /** An app back in front this soon after it was left may be a flicker. */
         const val BOUNCE_MS = 2_000L
 

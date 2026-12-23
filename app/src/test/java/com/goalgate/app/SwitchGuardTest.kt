@@ -114,7 +114,7 @@ class SwitchGuardTest {
         report(insta); drainPauses()
         report(own); advance(10_000)
         GateController.noteClosed(insta)
-        report(home); advance(500)
+        report(home); advance(900)
         report(insta)                                // the user really opens it again, and stays
         assertEquals(emptyList<String>(), drainPauses())
         advance(1_000)
@@ -126,35 +126,12 @@ class SwitchGuardTest {
         report(home); advance(5_000)
         report(insta); drainPauses()
         report(own); advance(3_000)
-        GateController.startCooldown(insta, 1)       // Continue
-        report(insta); advance(120_000)                 // the cooldown runs out while using it
+        GateController.openFor(insta, 1)
+        report(insta); advance(61_000)                  // a minute later the time runs out
         report(home); advance(150)                      // Home...
         report(insta); advance(100)                     // ...a late report from the closing app...
         report(home)                                 // ...and home again
         advance(2_000)
         assertEquals(emptyList<String>(), drainPauses())
-    }
-
-    @Test
-    fun timeCheck_firingWhileTheUserLeaves_noPause_butWhileStaying_pauses() {
-        (app as GoalGateApp).settings.sessionLimitMinutes = 5
-        report(home); advance(5_000)
-        report(insta); drainPauses()
-        report(own); advance(2_000)
-        GateController.startCooldown(insta, 1)
-        report(insta)
-        advance(5 * 60_000L)                            // 5 minutes: the time check is due...
-        report(home)                                 // ...just as the user leaves
-        advance(2_000)
-        assertEquals(emptyList<String>(), drainPauses())
-
-        // Staying in the app: the time check does appear.
-        report(insta); advance(1_000); drainPauses()
-        report(own); advance(1_000)
-        GateController.startCooldown(insta, 1)
-        report(insta)
-        advance(5 * 60_000L + SwitchGuard.CHECK_CONFIRM_MS + 500)
-        assertEquals(listOf("TIME_CHECK"), drainPauses())
-        (app as GoalGateApp).settings.sessionLimitMinutes = 0
     }
 }

@@ -12,7 +12,7 @@ import com.goalgate.app.ui.GoalGateWidget
  * "Reset GoalGate" in Settings: deletes everything GoalGate has stored and
  * sends the user back to the start of setup.
  *
- * Deleted: goals, chosen apps, every pause and answer, reflections, all settings, cooldowns and time-check clocks.
+ * Deleted: goals, chosen apps, every pause and answer, reflections, all settings, and any time still running.
  * Not changed: permissions the user granted in Android settings. An app
  * cannot switch those off itself; setup simply skips the ones already on.
  */

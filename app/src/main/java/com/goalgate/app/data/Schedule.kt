@@ -95,6 +95,12 @@ fun isScheduledDowntime(at: LocalDateTime, schedule: DowntimeSchedule, holidays:
 fun goalsForNow(goals: List<Goal>, workTime: Boolean): List<Goal> =
     activeGoals(goals).filter { it.schedule != Goal.SCHEDULE_WORKDAY || workTime }
 
+/** After answering on the pause: how long to open the app for, in minutes. */
+val OPEN_LENGTHS = listOf(5, 15, 30, 60)
+
+/** When that time is up: a little longer, in minutes. */
+val MORE_TIME_LENGTHS = listOf(5, 15)
+
 /** The lengths offered for "It's my downtime", in minutes. */
 val DOWNTIME_LENGTHS = listOf(15, 30, 60)
 

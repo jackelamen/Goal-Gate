@@ -63,6 +63,14 @@
             android:launchMode="singleTask"
             android:taskAffinity="" />
 
+        <!-- "End now" on the countdown notification. Never draws anything. -->
+        <activity
+            android:name=".detection.EndPassActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <!-- Engine A: foreground service that polls UsageStatsManager. -->
         <service
             android:name=".detection.UsagePollingService"
@@ -87,7 +95,7 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- The home-screen widget: streak and today's question. -->
+        <!-- The home-screen widget: today's goal. -->
         <receiver
             android:name=".ui.GoalGateWidget"
             android:exported="true"

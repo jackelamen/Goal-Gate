@@ -86,7 +86,7 @@ data class TriggerLog(
     val action: String = ACTION_NONE,
     /**
      * Why the pause appeared: "OPEN" (the app was opened) or "TIME_CHECK"
-     * (the user stayed in the app for the time set in Settings).
+     * (the time the user gave themselves in the app ran out).
      */
     @ColumnInfo(defaultValue = REASON_OPEN)
     val reason: String = REASON_OPEN,
@@ -100,6 +100,8 @@ data class TriggerLog(
     val answer: String? = null,
     /** With "DOWNTIME" or "BREAK": the minutes chosen. Otherwise null. */
     val downtimeMinutes: Int? = null,
+    /** With "CONTINUE" into one app: the minutes the user gave themselves. Null for a rest, and in older rows. */
+    val passMinutes: Int? = null,
 ) {
     companion object {
         const val REASON_OPEN = "OPEN"

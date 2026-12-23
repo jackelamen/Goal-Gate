@@ -57,6 +57,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.res.stringResource
+import com.goalgate.app.R
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.goalgate.app.ui.theme.LocalAccent
@@ -391,5 +396,60 @@ fun FitBlock(
             style.copy(fontSize = size.sp, lineHeight = (size * ratio).sp)
         }
         Text(shown, style = fitted, color = color, maxLines = maxLines, overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** The big title at the top of a screen. */
+@Composable
+fun ScreenTitle(text: String) {
+    Text(text, style = MaterialTheme.typography.headlineLarge, color = MaterialTheme.colorScheme.onBackground)
+}
+
+/** A sentence or two under a setting. */
+@Composable
+fun Hint(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.padding(top = 10.dp),
+    )
+}
+
+/** A visible way back, as well as the phone's Back gesture. */
+@Composable
+fun BackLink(onBack: () -> Unit) {
+    TextButton(onClick = onBack, contentPadding = PaddingValues(end = 16.dp), modifier = Modifier.padding(top = 8.dp, bottom = 4.dp).heightIn(min = 48.dp)) {
+        Chevron(MaterialTheme.colorScheme.onBackground, back = true, modifier = Modifier.padding(end = 10.dp))
+        Text(stringResource(R.string.manual_back), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onBackground)
+    }
+}
+
+/** The small arrow at the end of a row that opens something, or before "Back". Drawn, so it is sharp in every font. */
+@Composable
+fun Chevron(color: Color, modifier: Modifier = Modifier, back: Boolean = false) {
+    Canvas(modifier.size(width = 7.dp, height = 12.dp)) {
+        val inset = 1.dp.toPx()
+        val tip = if (back) inset else size.width - inset
+        val ends = size.width - tip
+        val path = Path().apply {
+            moveTo(ends, inset)
+            lineTo(tip, size.height / 2)
+            lineTo(ends, size.height - inset)
+        }
+        drawPath(path, color, style = Stroke(1.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+/** A tick, for something that is done. */
+@Composable
+fun Tick(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(width = 13.dp, height = 10.dp)) {
+        val path = Path().apply {
+            moveTo(size.width * 0.08f, size.height * 0.52f)
+            lineTo(size.width * 0.38f, size.height * 0.88f)
+            lineTo(size.width * 0.92f, size.height * 0.12f)
+        }
+        drawPath(path, color, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
     }
 }

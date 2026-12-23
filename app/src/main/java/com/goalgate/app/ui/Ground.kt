@@ -1,6 +1,7 @@
 package com.goalgate.app.ui
 
 import android.app.Activity
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -60,7 +61,7 @@ import kotlin.math.sin
  *                    Text below it sits on the dark ridges. The welcome screen
  *                    raises it, so its paragraphs are on the mountains.
  * @param fullScreen  true when this fills the whole window (it then also makes
- *                    the status bar icons light). Use false for a card.
+ *                    the system bar icons light). Use false for a card.
  */
 @Composable
 fun HeroGround(
@@ -70,7 +71,7 @@ fun HeroGround(
     horizon: Float = if (fullScreen) 0.77f else 0.72f,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    if (fullScreen) LightStatusBarIcons()
+    if (fullScreen) LightSystemBarIcons()
 
     Box(
         modifier
@@ -130,17 +131,25 @@ private fun ridge(size: Size, top: Float, height: Float, waves: Float, shift: Fl
 }
 
 /**
- * Makes the status bar icons (clock, battery) light while a full-screen
- * dawn sky is showing, and puts them back afterwards.
+ * Makes the system bars (clock and battery above, navigation below) light on
+ * dark while a full-screen dawn sky is showing, and puts them back afterwards.
  */
 @Composable
-private fun LightStatusBarIcons() {
+private fun LightSystemBarIcons() {
     val view = LocalView.current
     val darkTheme = isDarkTheme()
-    DisposableEffect(Unit) {
+    DisposableEffect(darkTheme) {
         val window = (view.context as? Activity)?.window
         val bars = window?.let { WindowCompat.getInsetsController(it, view) }
         bars?.isAppearanceLightStatusBars = false
-        onDispose { bars?.isAppearanceLightStatusBars = !darkTheme }
+        bars?.isAppearanceLightNavigationBars = false
+        // No pale strip behind the navigation buttons: the mountains go all the way down.
+        val canHaveStrip = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+        if (canHaveStrip) window?.isNavigationBarContrastEnforced = false
+        onDispose {
+            bars?.isAppearanceLightStatusBars = !darkTheme
+            bars?.isAppearanceLightNavigationBars = !darkTheme
+            if (canHaveStrip) window?.isNavigationBarContrastEnforced = true
+        }
     }
 }

@@ -3,7 +3,7 @@ package com.goalgate.app.ui.theme
 import android.app.Activity
 import android.graphics.drawable.ColorDrawable
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -233,13 +233,16 @@ fun GoalGateTheme(content: @Composable () -> Unit) {
     // The system bars (clock, battery, navigation) follow the app, not only the phone.
     val view = LocalView.current
     if (!view.isInEditMode) {
-        SideEffect {
-            val window = (view.context as? Activity)?.window ?: return@SideEffect
+        // Runs before the effects of the screen inside, so a screen that is always dark
+        // (see HeroGround) has the last word.
+        DisposableEffect(dark) {
+            val window = (view.context as? Activity)?.window ?: return@DisposableEffect onDispose { }
             val bars = WindowCompat.getInsetsController(window, view)
             bars.isAppearanceLightStatusBars = !dark
             bars.isAppearanceLightNavigationBars = !dark
             // The window behind the first frame matches too, so nothing flashes on start.
             window.setBackgroundDrawable(ColorDrawable((if (dark) DarkColors else LightColors).background.toArgb()))
+            onDispose { }
         }
     }
     // The app's language follows the phone (or the per-app language in Android settings).

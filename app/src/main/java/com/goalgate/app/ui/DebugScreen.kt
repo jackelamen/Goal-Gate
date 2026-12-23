@@ -46,10 +46,9 @@ fun DebugScreen(onBack: () -> Unit) {
     val dao = (context.applicationContext as GoalGateApp).database.triggerLogDao()
     val scope = rememberCoroutineScope()
     val allLogs by dao.observeAll().collectAsStateWithLifecycle(initialValue = emptyList())
-    // Delay only means something for "app opened" triggers. Time checks are
-    // started by GoalGate's own timer, so they are counted separately.
+    // Delay only means something for "app opened" triggers. "Time is up" is
+    // started by GoalGate's own timer, so it is only in the raw log below.
     val logs = allLogs.filter { it.reason == TriggerLog.REASON_OPEN }
-    val timeChecks = allLogs.size - logs.size
 
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 28.dp, vertical = 20.dp),
@@ -72,13 +71,6 @@ fun DebugScreen(onBack: () -> Unit) {
             )
             Spacer(Modifier.height(14.dp))
             DelaySummary(stringResource(R.string.debug_all), logs)
-            Spacer(Modifier.height(10.dp))
-            Text(
-                stringResource(R.string.debug_time_checks, timeChecks),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
             Spacer(Modifier.height(24.dp))
             PrimaryButton(stringResource(R.string.debug_back), onClick = onBack)
             QuietButton(stringResource(R.string.debug_clear), onClick = { scope.launch { dao.deleteAll() } })
