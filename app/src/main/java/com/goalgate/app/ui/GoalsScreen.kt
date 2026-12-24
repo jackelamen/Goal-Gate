@@ -2,6 +2,7 @@ package com.goalgate.app.ui
 
 import android.os.Build
 import android.view.HapticFeedbackConstants
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -22,12 +23,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
-import com.goalgate.app.ui.theme.isDarkTheme
-import androidx.core.view.WindowCompat
-import androidx.compose.ui.window.DialogWindowProvider
-import androidx.compose.runtime.SideEffect
 import com.goalgate.app.data.AppDatabase
 import com.goalgate.app.data.GoalStep
 import com.goalgate.app.data.MAX_STEPS
@@ -514,14 +509,8 @@ fun GoalEditor(
         }
     }
 
-    // decorFitsSystemWindows = false: the editor is told where the status bar, the navigation bar and
-    // the keyboard are, and keeps clear of them itself. Without it, Android 15 draws the bottom of the
-    // dialog ("Delete goal") underneath the navigation bar.
-    Dialog(
-        onDismissRequest = onDismiss,
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        DialogBarIcons()
+    FullScreen {
+        BackHandler(onBack = onDismiss)
         Surface(color = MaterialTheme.colorScheme.background, modifier = Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().safeDrawingPadding()) {
                 // Top bar: Cancel on the left, Save on the right.
@@ -697,19 +686,6 @@ private fun StepEditRow(
             SmallAction("↓", stringResource(R.string.goals_move_down), enabled = canMoveDown) { onMove(1) }
             SmallAction(stringResource(R.string.step_remove), null, onClick = onDelete)
         }
-    }
-}
-
-/** A dialog is its own window: give its clock and navigation buttons the same colours as the app's. */
-@Composable
-private fun DialogBarIcons() {
-    val view = LocalView.current
-    val dark = isDarkTheme()
-    SideEffect {
-        val window = (view.parent as? DialogWindowProvider)?.window ?: return@SideEffect
-        val bars = WindowCompat.getInsetsController(window, view)
-        bars.isAppearanceLightStatusBars = !dark
-        bars.isAppearanceLightNavigationBars = !dark
     }
 }
 

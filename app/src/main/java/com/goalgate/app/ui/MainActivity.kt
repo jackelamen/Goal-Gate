@@ -92,7 +92,9 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         openGoals = intent?.getBooleanExtra(EXTRA_OPEN_GOALS, false) == true
         setContent {
-            GoalGateTheme { AppRoot(openGoals = openGoals, onGoalsOpened = { openGoals = false }) }
+            GoalGateTheme {
+                FullScreenHost { AppRoot(openGoals = openGoals, onGoalsOpened = { openGoals = false }) }
+            }
         }
     }
 

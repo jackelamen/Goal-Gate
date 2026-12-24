@@ -1,7 +1,9 @@
 package com.goalgate.app
 
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.performScrollTo
@@ -11,8 +13,10 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ActivityScenario
 import com.goalgate.app.data.Goal
 import com.goalgate.app.data.GoalStep
+import com.goalgate.app.ui.FullScreenHost
 import com.goalgate.app.ui.GoalEditor
 import com.goalgate.app.ui.theme.GoalGateTheme
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -32,19 +36,23 @@ class GoalEditorInsetsTest {
     private fun deleteGoalStaysAbove(type: Int, height: Int) {
         ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
             scenario.onActivity {
+                it.enableEdgeToEdge()
                 it.setContent {
                     GoalGateTheme {
-                        GoalEditor(
+                        FullScreenHost { GoalEditor(
                             initial = Goal(1, "Launch my blog", null, 0, 0),
                             initialSteps = List(6) { i -> GoalStep(goalId = 1, text = "Step $i", position = i) },
                             onSave = {}, onDelete = {}, onDismiss = {},
-                        )
+                        ) }
                     }
                 }
             }
             rule.waitForIdle()
-            val window = ShadowDialog.getLatestDialog().window!!.decorView
+            // Only the main window is reliably told about the bars: the editor must not open its own.
+            assertNull(ShadowDialog.getLatestDialog())
+            lateinit var window: View
             scenario.onActivity {
+                window = it.window.decorView
                 val insets = WindowInsetsCompat.Builder().setInsets(type, Insets.of(0, 0, 0, height)).build()
                 ViewCompat.dispatchApplyWindowInsets(window, insets)
             }
